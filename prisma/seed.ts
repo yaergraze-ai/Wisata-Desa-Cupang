@@ -562,6 +562,7 @@ async function main() {
       ? normalizeIndonesianWhatsapp(saWhatsappRaw)
       : null;
 
+    let seededSuperAdminEmail: string | null = null;
     if (saEmail && saPassword) {
       const passwordHash = await hashPassword(saPassword);
       const superAdmin = await prisma.user.upsert({
@@ -623,12 +624,175 @@ async function main() {
         });
       }
 
+      seededSuperAdminEmail = superAdmin.email;
+    }
+
+    // 8. Akun Operasional Lintas Peran (MEMBER, STAFF, ADMIN, SUPER_ADMIN)
+    const operationalPassword =
+      process.env.SEED_OPERATIONAL_PASSWORD?.trim() || "Wisata#Cirebon2026!";
+
+    type OperationalAccountSeed = {
+      email: string;
+      name: string;
+      role: Role;
+      whatsapp: string;
+      staffProfile?: {
+        destinationId: string;
+        jobTitleId: string;
+        jobTitleEn: string;
+        publicName: string;
+        initials: string;
+        isMinor: boolean;
+        assignedGates: GateType[];
+      };
+    };
+
+    const operationalAccounts: OperationalAccountSeed[] = [
+      {
+        email: "member@wisatacirebon.id",
+        name: "Budi Santoso",
+        role: Role.MEMBER,
+        whatsapp: "+6285724908841",
+      },
+      {
+        email: "staff@wisatacirebon.id",
+        name: "Hendra Wijaya",
+        role: Role.STAFF,
+        whatsapp: "+6285724908842",
+        staffProfile: {
+          destinationId: batuLawang.id,
+          jobTitleId: "Petugas Layanan & Gerbang",
+          jobTitleEn: "Gate & Visitor Services Officer",
+          publicName: "Hendra Wijaya",
+          initials: "HW",
+          isMinor: false,
+          assignedGates: [
+            GateType.GERBANG_BATU_LAWANG,
+            GateType.PINTU_GUNUNG_BENDERA,
+          ],
+        },
+      },
+      {
+        email: "admin@wisatacirebon.id",
+        name: "Siti Rahmawati",
+        role: Role.ADMIN,
+        whatsapp: "+6285724908843",
+      },
+      {
+        email: "pengelola@wisatacirebon.id",
+        name: "Ahmad Fauzi",
+        role: Role.SUPER_ADMIN,
+        whatsapp: "+6285724908844",
+      },
+    ];
+
+    const saEmailLower = saEmail?.toLowerCase();
+    let seededOperationalCount = 0;
+
+    for (const acc of operationalAccounts) {
+      if (saEmailLower && acc.email === saEmailLower) {
+        continue;
+      }
+
+      const passwordHash = await hashPassword(operationalPassword);
+      const verifiedAt = new Date();
+
+      const roleUser = await prisma.user.upsert({
+        where: { email: acc.email },
+        update: {
+          name: acc.name,
+          role: acc.role,
+          emailVerified: true,
+          whatsapp: acc.whatsapp,
+          phoneNumber: acc.whatsapp,
+          phoneNumberVerified: true,
+          whatsappVerifiedAt: verifiedAt,
+          twoFactorEnabled: false,
+          banned: false,
+          deletedAt: null,
+        },
+        create: {
+          email: acc.email,
+          name: acc.name,
+          role: acc.role,
+          locale: Locale.id,
+          emailVerified: true,
+          whatsapp: acc.whatsapp,
+          phoneNumber: acc.whatsapp,
+          phoneNumberVerified: true,
+          whatsappVerifiedAt: verifiedAt,
+          twoFactorEnabled: false,
+          banned: false,
+          consentAt: verifiedAt,
+        },
+      });
+
+      const existingCred = await prisma.account.findFirst({
+        where: {
+          userId: roleUser.id,
+          providerId: "credential",
+        },
+      });
+
+      if (existingCred) {
+        await prisma.account.update({
+          where: { id: existingCred.id },
+          data: {
+            accountId: roleUser.id,
+            password: passwordHash,
+          },
+        });
+      } else {
+        await prisma.account.create({
+          data: {
+            userId: roleUser.id,
+            accountId: roleUser.id,
+            providerId: "credential",
+            password: passwordHash,
+          },
+        });
+      }
+
+      if (acc.staffProfile) {
+        await prisma.staffProfile.upsert({
+          where: { userId: roleUser.id },
+          update: {
+            destinationId: acc.staffProfile.destinationId,
+            jobTitleId: acc.staffProfile.jobTitleId,
+            jobTitleEn: acc.staffProfile.jobTitleEn,
+            publicName: acc.staffProfile.publicName,
+            initials: acc.staffProfile.initials,
+            whatsapp: acc.whatsapp,
+            isMinor: acc.staffProfile.isMinor,
+            assignedGates: acc.staffProfile.assignedGates,
+            isActive: true,
+          },
+          create: {
+            userId: roleUser.id,
+            destinationId: acc.staffProfile.destinationId,
+            jobTitleId: acc.staffProfile.jobTitleId,
+            jobTitleEn: acc.staffProfile.jobTitleEn,
+            publicName: acc.staffProfile.publicName,
+            initials: acc.staffProfile.initials,
+            whatsapp: acc.whatsapp,
+            isMinor: acc.staffProfile.isMinor,
+            assignedGates: acc.staffProfile.assignedGates,
+            isActive: true,
+            weeklySchedule: routineSchedule,
+          },
+        });
+      }
+
+      seededOperationalCount++;
+    }
+
+    if (seededSuperAdminEmail) {
       console.log(
-        `OK: Seed selesai (Destinasi=${batuLawang.slug},${gunungBendera.slug}; Produk=2; TitikJalur=6; MediaSlot=13; SuperAdmin=${superAdmin.email}).`
+        `OK: Seed selesai (Destinasi=${batuLawang.slug},${gunungBendera.slug}; Produk=2; TitikJalur=6; MediaSlot=13; SuperAdmin=${seededSuperAdminEmail}; AkunOperasional=${seededOperationalCount}).`
       );
     } else {
       console.log(
-        `OK: Seed konfigurasi selesai tanpa Super Admin (SEED_SUPERADMIN_EMAIL/PASSWORD kosong).`
+        `OK: Seed konfigurasi selesai tanpa Super Admin (SEED_SUPERADMIN_EMAIL/PASSWORD kosong; AkunOperasional=${seededOperationalCount}).`
       );
     }
   } finally {
