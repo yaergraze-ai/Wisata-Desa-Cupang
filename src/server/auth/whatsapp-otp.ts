@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { OtpPurpose } from "@prisma/client";
 import { db } from "@/server/db";
-import { getEnv, getIntegrationFlags } from "@/server/env";
+import { getEnv } from "@/server/env";
 import { normalizeIndonesianWhatsapp } from "@/lib/datetime-wib";
 import type { SupportedLocale } from "@/lib/currency";
 import { sendWhatsappMessage } from "@/server/integrations/whatsapp/whatsapp-service";
@@ -40,7 +40,18 @@ export async function requestWhatsappOtp(params: {
   locale: SupportedLocale;
   userId?: string | null;
   headers?: Headers;
-}): Promise<{ ok: true; expiresAt: Date; demoCode?: string } | { ok: false; code: string }> {
+}): Promise<
+  | { ok: true; expiresAt: Date }
+  | {
+      ok: false;
+      code:
+        | "INVALID_PHONE"
+        | "RATE_LIMITED"
+        | "WA_UNCONFIGURED"
+        | "WA_DELIVERY_FAILED";
+      error?: string;
+    }
+> {
   const phone = normalizeIndonesianWhatsapp(params.rawPhone);
   if (!phone) {
     return { ok: false, code: "INVALID_PHONE" };
@@ -89,13 +100,23 @@ export async function requestWhatsappOtp(params: {
     metadata: { purpose: params.purpose, delivered: delivery.delivered },
   });
 
-  const flags = getIntegrationFlags();
-  const showDemo = !flags.whatsapp || !delivery.configured || Boolean(delivery.error);
+  if (!delivery.configured) {
+    await db.whatsappOtp.delete({ where: { id: record.id } }).catch(() => undefined);
+    return { ok: false, code: "WA_UNCONFIGURED" };
+  }
+
+  if (!delivery.delivered) {
+    await db.whatsappOtp.delete({ where: { id: record.id } }).catch(() => undefined);
+    return {
+      ok: false,
+      code: "WA_DELIVERY_FAILED",
+      error: delivery.error,
+    };
+  }
 
   return {
     ok: true,
     expiresAt,
-    demoCode: showDemo ? code : undefined,
   };
 }
 

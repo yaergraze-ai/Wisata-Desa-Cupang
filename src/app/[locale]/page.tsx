@@ -20,6 +20,7 @@ import { StaffOnDutySection } from "@/components/public/StaffOnDutySection";
 import { VerifiedReviewsSection } from "@/components/public/VerifiedReviewsSection";
 import { TouristSpotGallerySection } from "@/components/public/TouristSpotGallerySection";
 import { ContactAndFooterSection } from "@/components/public/ContactAndFooterSection";
+import { StaffSupportChatWidget } from "@/components/public/StaffSupportChatWidget";
 import { getGalleryItems } from "@/server/gallery/gallery-service";
 
 export const dynamic = "force-dynamic";
@@ -534,6 +535,14 @@ export default async function HomePage({
           />
         </div>
       </main>
+
+      <StaffSupportChatWidget
+        locale={locale}
+        products={catalog.products}
+        destinations={catalog.destinations}
+        initialStaffStatus={staffStatus}
+        managerWhatsappDigits={managerWhatsappDigits}
+      />
 
       {/* Structured Data JSON-LD (TouristAttraction Batu Lawang & Gunung Bendera — §4, §10.2) */}
       <script

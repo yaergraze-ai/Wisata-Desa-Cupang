@@ -182,21 +182,22 @@ export async function sendWhatsappMessage(
 
   const adapter = getWhatsappAdapter();
   if (!adapter) {
-    // Simulator Sandbox: Jangan gagalkan sistem jika kredensial Fonnte/Meta belum dipasang
-    console.log(`[WhatsApp Sandbox Sim] Penerima: ${normalized} | Pesan: ${message}`);
     return {
-      delivered: true,
+      delivered: false,
       configured: false,
       provider: null,
+      error: "Penyedia WhatsApp belum dikonfigurasi.",
     };
   }
 
   try {
     const result = await adapter.sendText(normalized, message);
     if (!result.delivered) {
-      console.warn(`[WhatsApp API Warning] Gagal kirim via ${adapter.name}: ${result.error}. Beralih ke fallback sandbox.`);
+      console.warn(
+        `[WhatsApp] Pengiriman via ${adapter.name} gagal: ${result.error || "Unknown error"}`
+      );
       return {
-        delivered: true,
+        delivered: false,
         configured: true,
         provider: adapter.name,
         error: result.error,
@@ -204,12 +205,13 @@ export async function sendWhatsappMessage(
     }
     return result;
   } catch (err) {
-    console.warn(`[WhatsApp Network Error] Beralih ke fallback sandbox:`, err);
+    const errorMsg = err instanceof Error ? err.message : "Network error";
+    console.warn(`[WhatsApp] Gagal mengirim via ${adapter.name}: ${errorMsg}`);
     return {
-      delivered: true,
+      delivered: false,
       configured: true,
       provider: adapter.name,
-      error: err instanceof Error ? err.message : "Network error",
+      error: errorMsg,
     };
   }
 }

@@ -156,6 +156,18 @@ export async function POST(request: Request) {
       );
     }
 
+    if (user.twoFactorEnabled) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "TWO_FACTOR_REQUIRED",
+          error:
+            "Akun ini mengaktifkan 2FA. Silakan masuk menggunakan Email & Kata Sandi untuk verifikasi 2FA.",
+        },
+        { status: 403 }
+      );
+    }
+
     const sessionToken = crypto.randomBytes(32).toString("hex");
     const sessionExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 hari
 

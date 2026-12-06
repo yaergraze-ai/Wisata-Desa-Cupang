@@ -127,7 +127,7 @@ export function buildAntiSpamEmailLayout(options: {
                       ${escapeHtml(options.otpCode)}
                     </span>
                     <span style="display: block; font-size: 11px; color: #94a3b8; margin-top: 6px;">
-                      ${isEn ? "Valid for 10 minutes" : "Berlaku selama 10 menit"}
+                      ${isEn ? "Valid for 5 minutes" : "Berlaku selama 5 menit"}
                     </span>
                   </td>
                 </tr>
@@ -399,14 +399,14 @@ export async function sendOtpEmailMessage(params: {
     : `[Wisata Cirebon] ${params.code} adalah kode verifikasi Anda`;
 
   const text = isEn
-    ? `Hello ${params.name},\n\nYour Wisata Cirebon email verification code is: ${params.code}\n\nThis 6-digit code expires in 10 minutes. For your security, do not share this code with anyone.\n\nPengelola Wisata Desa Cupang, Kec. Gempol, Kab. Cirebon 45161`
-    : `Halo ${params.name},\n\nKode verifikasi email Wisata Cirebon Anda adalah: ${params.code}\n\nKode 6-digit ini berlaku selama 10 menit. Demi keamanan, jangan pernah membagikan kode ini kepada siapa pun.\n\nPengelola Wisata Desa Cupang, Kec. Gempol, Kab. Cirebon 45161`;
+    ? `Hello ${params.name},\n\nYour Wisata Cirebon email verification code is: ${params.code}\n\nThis 6-digit code expires in 5 minutes. For your security, do not share this code with anyone.\n\nPengelola Wisata Desa Cupang, Kec. Gempol, Kab. Cirebon 45161`
+    : `Halo ${params.name},\n\nKode verifikasi email Wisata Cirebon Anda adalah: ${params.code}\n\nKode 6-digit ini berlaku selama 5 menit. Demi keamanan, jangan pernah membagikan kode ini kepada siapa pun.\n\nPengelola Wisata Desa Cupang, Kec. Gempol, Kab. Cirebon 45161`;
 
   const html = buildAntiSpamEmailLayout({
     locale: params.locale,
     preheader: isEn
-      ? `Your 6-digit verification code is ${params.code}. Valid for 10 minutes.`
-      : `Kode verifikasi 6-digit Anda adalah ${params.code}. Berlaku selama 10 menit.`,
+      ? `Your 6-digit verification code is ${params.code}. Valid for 5 minutes.`
+      : `Kode verifikasi 6-digit Anda adalah ${params.code}. Berlaku selama 5 menit.`,
     badgeText: isEn ? "OTP Verification" : "Kode OTP Verifikasi",
     badgeColor: "#f59e0b",
     title: subject,
@@ -422,6 +422,5 @@ export async function sendOtpEmailMessage(params: {
       : "Anda menerima surel ini karena permintaan verifikasi OTP dipicu dari akun Anda pada portal Wisata Desa Cupang Cirebon.",
   });
 
-  console.log(`[Email Sandbox Sim] Penerima: ${params.to} | Kode OTP: ${params.code}`);
   return sendTransactionalEmail({ to: params.to, subject, text, html });
 }

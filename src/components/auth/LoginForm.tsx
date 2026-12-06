@@ -110,14 +110,14 @@ export function LoginForm({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-obsidian/80 p-1 border border-kabut/15">
+      <div className="grid grid-cols-2 gap-2 rounded-xl bg-kabut-100 p-1 border border-kabut-300">
         <button
           type="button"
           onClick={() => setActiveTab("email")}
           className={
             activeTab === "email"
               ? "btn-ui btn-fajar"
-              : "btn-ui text-kabut/85 hover:text-kabut"
+              : "btn-ui text-batu-700 hover:bg-white/75 hover:text-obsidian"
           }
         >
           <i className="bi bi-envelope" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function LoginForm({
           className={
             activeTab === "whatsapp"
               ? "btn-ui btn-fajar"
-              : "btn-ui text-kabut/85 hover:text-kabut"
+              : "btn-ui text-batu-700 hover:bg-white/75 hover:text-obsidian"
           }
         >
           <i

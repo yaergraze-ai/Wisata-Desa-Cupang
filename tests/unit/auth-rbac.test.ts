@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Role } from "@prisma/client";
 import {
   generateRandomSixDigitOtp,
@@ -25,6 +25,46 @@ describe("Keamanan OTP WhatsApp & Rate Limiter", () => {
 
     expect(verifyOtpHashConstantTime(hashA, hashSame)).toBe(true);
     expect(verifyOtpHashConstantTime(hashA, hashOtherPhone)).toBe(false);
+  });
+
+  it("fail-closed saat penyedia WhatsApp belum dikonfigurasi dan menolak nomor tidak valid", async () => {
+    vi.resetModules();
+    vi.doMock("@/server/env", () => ({
+      getEnv: () => ({
+        WA_PROVIDER: undefined,
+        FONNTE_TOKEN: undefined,
+        META_WA_TOKEN: undefined,
+        META_WA_PHONE_ID: undefined,
+      }),
+      getIntegrationFlags: () => ({
+        googleOAuth: false,
+        facebookOAuth: false,
+        whatsapp: false,
+        whatsappProvider: null,
+        midtrans: false,
+        midtransIsProduction: false,
+        smtpEmail: false,
+        s3Storage: false,
+      }),
+    }));
+
+    const { sendWhatsappMessage } = await import(
+      "@/server/integrations/whatsapp/whatsapp-service"
+    );
+
+    const invalidRes = await sendWhatsappMessage("123", "Test");
+    expect(invalidRes.delivered).toBe(false);
+
+    const unconfiguredRes = await sendWhatsappMessage("085724908841", "Test OTP");
+    expect(unconfiguredRes).toEqual({
+      delivered: false,
+      configured: false,
+      provider: null,
+      error: "Penyedia WhatsApp belum dikonfigurasi.",
+    });
+
+    vi.doUnmock("@/server/env");
+    vi.resetModules();
   });
 
   it("menghitung batas jendela waktu rate limiter dengan deterministik", () => {

@@ -7,6 +7,7 @@ import { requestWhatsappOtp } from "@/server/auth/whatsapp-otp";
 const schema = z.object({
   whatsapp: z.string().min(8).max(20).optional(),
   phone: z.string().min(8).max(20).optional(),
+  locale: z.enum(["id", "en"]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -26,28 +27,37 @@ export async function POST(request: Request) {
     const res = await requestWhatsappOtp({
       rawPhone,
       purpose: authCtx ? OtpPurpose.VERIFY_WHATSAPP : OtpPurpose.LOGIN,
-      locale: authCtx?.user.locale ?? "id",
+      locale: parsed.data.locale ?? authCtx?.user.locale ?? "id",
       userId: authCtx?.user.id ?? null,
       headers: request.headers,
     });
 
     if (!res.ok) {
-      return NextResponse.json(
-        {
-          code: res.code,
-          error:
-            res.code === "RATE_LIMITED"
-              ? "Terlalu banyak permintaan OTP. Tunggu beberapa saat."
-              : "Gagal meminta kode OTP.",
-        },
-        { status: res.code === "RATE_LIMITED" ? 429 : 400 }
-      );
+      const status =
+        res.code === "RATE_LIMITED"
+          ? 429
+          : res.code === "WA_UNCONFIGURED"
+          ? 503
+          : res.code === "WA_DELIVERY_FAILED"
+          ? 502
+          : 400;
+      const error =
+        res.code === "RATE_LIMITED"
+          ? "Terlalu banyak permintaan OTP. Tunggu beberapa saat."
+          : res.code === "WA_UNCONFIGURED"
+          ? "Layanan pengiriman WhatsApp OTP belum dikonfigurasi pada server."
+          : res.code === "WA_DELIVERY_FAILED"
+          ? "Gagal mengirim kode OTP ke WhatsApp Anda. Pastikan nomor aktif di WhatsApp dan coba lagi."
+          : "Nomor WhatsApp tidak valid.";
+
+      return NextResponse.json({ code: res.code, error }, { status });
     }
 
     return NextResponse.json({
       ok: true,
       expiresAt: res.expiresAt.toISOString(),
-      demoCode: res.demoCode,
+      delivered: true,
+      channel: "whatsapp",
     });
   } catch {
     return NextResponse.json({ code: "INTERNAL_ERROR", error: "Terjadi kesalahan internal server." }, { status: 500 });

@@ -85,6 +85,16 @@ export async function POST(request: Request) {
     const identifier = `email-verify:${targetEmail}`;
 
     if (parsed.data.action === "request") {
+      if (authCtx && targetEmail !== authCtx.user.email.toLowerCase()) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "Alamat email harus sesuai dengan akun yang sedang masuk.",
+          },
+          { status: 403 }
+        );
+      }
+
       const rate = await checkRateLimit({
         bucket: "email-otp-send",
         identifier: targetEmail,
@@ -107,10 +117,11 @@ export async function POST(request: Request) {
 
       const existingUser = await db.user.findUnique({
         where: { email: targetEmail },
-        include: {
-          accounts: {
-            select: { providerId: true },
-          },
+        select: {
+          id: true,
+          name: true,
+          deletedAt: true,
+          banned: true,
         },
       });
 
@@ -127,6 +138,7 @@ export async function POST(request: Request) {
       const code = generateRandomSixDigitOtp();
       const codeHash = hashEmailOtpCode(targetEmail, code);
       const expiresAt = new Date(Date.now() + 5 * 60_000);
+      const verifId = crypto.randomUUID();
 
       await db.verification.deleteMany({
         where: { identifier },
@@ -134,7 +146,7 @@ export async function POST(request: Request) {
 
       await db.verification.create({
         data: {
-          id: crypto.randomUUID(),
+          id: verifId,
           identifier,
           value: codeHash,
           expiresAt,
@@ -153,21 +165,69 @@ export async function POST(request: Request) {
         locale: parsed.data.locale,
       });
 
-      const isGoogleRecorded = Boolean(
-        existingUser?.accounts.some((a) => a.providerId === "google")
-      );
+      if (!sendRes.configured) {
+        await db.verification.delete({ where: { id: verifId } }).catch(() => undefined);
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "EMAIL_UNCONFIGURED",
+            error: "Layanan pengiriman email SMTP belum dikonfigurasi pada server.",
+          },
+          { status: 503 }
+        );
+      }
+
+      if (!sendRes.delivered) {
+        await db.verification.delete({ where: { id: verifId } }).catch(() => undefined);
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "EMAIL_DELIVERY_FAILED",
+            error:
+              "Gagal mengirim kode OTP ke alamat email Anda. Periksa email atau coba beberapa saat lagi.",
+          },
+          { status: 502 }
+        );
+      }
 
       return NextResponse.json({
         ok: true,
         expiresAt: expiresAt.toISOString(),
-        delivered: sendRes.delivered,
-        email: targetEmail,
-        isGoogleRecorded,
-        demoCode: code,
+        delivered: true,
+        channel: "email",
       });
     }
 
     // action === "verify"
+    const verifyRate = await checkRateLimit({
+      bucket: "email-otp-verify",
+      identifier: targetEmail,
+      maxRequests: 6,
+      windowSeconds: 300,
+      headers: request.headers,
+      actorId: authCtx?.user.id ?? null,
+    });
+
+    if (!verifyRate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Terlalu banyak percobaan verifikasi OTP. Silakan tunggu beberapa menit.",
+        },
+        { status: 429 }
+      );
+    }
+
+    if (authCtx && targetEmail !== authCtx.user.email.toLowerCase()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Alamat email harus sesuai dengan akun yang sedang masuk.",
+        },
+        { status: 403 }
+      );
+    }
     const verifRecord = await db.verification.findFirst({
       where: {
         identifier,
@@ -239,6 +299,18 @@ export async function POST(request: Request) {
         {
           ok: false,
           error: "Akun ini telah dinonaktifkan.",
+        },
+        { status: 403 }
+      );
+    }
+
+    if (user?.twoFactorEnabled) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "TWO_FACTOR_REQUIRED",
+          error:
+            "Akun ini mengaktifkan 2FA. Silakan masuk menggunakan Email & Kata Sandi untuk verifikasi 2FA.",
         },
         { status: 403 }
       );
