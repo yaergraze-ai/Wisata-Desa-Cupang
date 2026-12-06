@@ -372,7 +372,7 @@ export function ChatOtpCard({
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1">
                 <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-fajar text-xs">
-                  <i className="bi bi-envelope-at-fill" aria-hidden="true" />
+                  <i className="bi bi-envelope-fill" aria-hidden="true" />
                 </span>
                 <input
                   id="otp-email-input"
@@ -390,7 +390,7 @@ export function ChatOtpCard({
                 disabled={isLoading || countdown > 0 || !email.trim()}
                 className="btn-ui btn-fajar shrink-0 cursor-pointer disabled:opacity-50"
               >
-                <i className="bi bi-send-check-fill" aria-hidden="true" />
+                <i className="bi bi-send-fill" aria-hidden="true" />
                 <span>
                   {countdown > 0
                     ? t("resendCountdown", { seconds: countdown })
@@ -415,7 +415,7 @@ export function ChatOtpCard({
             >
               <i
                 className={`bi ${
-                  isEmailChannel ? "bi-mailbox2" : "bi-check-circle-fill"
+                  isEmailChannel ? "bi-envelope-check-fill" : "bi-check-circle-fill"
                 } text-base shrink-0 mt-0.5 ${
                   isEmailChannel ? "text-fajar" : "text-telaga"
                 }`}

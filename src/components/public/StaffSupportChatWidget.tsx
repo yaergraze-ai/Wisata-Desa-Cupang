@@ -304,13 +304,13 @@ export function StaffSupportChatWidget({
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[min(calc(100dvh-7.5rem),540px)] flex flex-col overflow-hidden rounded-2xl border border-kabut-300 bg-white shadow-2xl"
         >
           {/* Header Solid Hijau Telaga */}
-          <div
-            data-keep-dark="true"
-            className="flex items-center justify-between gap-2 bg-telaga px-4 py-3 text-white shrink-0"
-          >
+          <div className="flex items-center justify-between gap-2 bg-telaga px-4 py-3 text-white shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 border border-white/25">
-                <i className="bi bi-headset text-lg" aria-hidden="true" />
+              <span
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 text-white"
+                style={{ backgroundColor: "rgba(255, 255, 255, 0.18)" }}
+              >
+                <i className="bi bi-chat-quote-fill text-lg" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <h2 className="font-heading text-sm font-bold text-white truncate">
@@ -338,7 +338,8 @@ export function StaffSupportChatWidget({
                 onClick={() => void refreshStaffStatus()}
                 disabled={isRefreshingStaff}
                 aria-label={t("refreshAria")}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
+                style={{ backgroundColor: "rgba(255, 255, 255, 0.18)" }}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white hover:opacity-90 transition cursor-pointer"
               >
                 <i
                   className={cn(
@@ -352,7 +353,8 @@ export function StaffSupportChatWidget({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={t("closeAria")}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
+                style={{ backgroundColor: "rgba(255, 255, 255, 0.18)" }}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white hover:opacity-90 transition cursor-pointer"
               >
                 <i className="bi bi-x-lg text-sm" aria-hidden="true" />
               </button>
@@ -371,7 +373,7 @@ export function StaffSupportChatWidget({
                   : "text-batu-600 hover:text-obsidian"
               )}
             >
-              <i className="bi bi-chat-dots-fill" aria-hidden="true" />
+              <i className="bi bi-chat-text" aria-hidden="true" />
               <span>{t("tabAssistant")}</span>
             </button>
             <button
@@ -384,7 +386,7 @@ export function StaffSupportChatWidget({
                   : "text-batu-600 hover:text-obsidian"
               )}
             >
-              <i className="bi bi-person-lines-fill" aria-hidden="true" />
+              <i className="bi bi-person-workspace" aria-hidden="true" />
               <span>{t("tabAgentForm")}</span>
             </button>
           </div>
@@ -681,13 +683,15 @@ export function StaffSupportChatWidget({
       ) : (
         <button
           type="button"
-          data-keep-dark="true"
           onClick={() => setIsOpen(true)}
           aria-label={t("launcherAria")}
           className="inline-flex items-center gap-2.5 rounded-full border border-telaga-700 bg-telaga px-4 py-3 text-sm font-bold text-white shadow-lg hover:bg-telaga-700 transition cursor-pointer"
         >
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
-            <i className="bi bi-headset text-sm" aria-hidden="true" />
+          <span
+            className="relative flex h-6 w-6 items-center justify-center rounded-full text-white"
+            style={{ backgroundColor: "rgba(255, 255, 255, 0.18)" }}
+          >
+            <i className="bi bi-chat-quote-fill text-sm" aria-hidden="true" />
             {onDutyCount > 0 ? (
               <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-300 ring-2 ring-telaga" />
             ) : null}
