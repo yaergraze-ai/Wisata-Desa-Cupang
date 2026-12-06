@@ -509,10 +509,11 @@ export function TouristSpotGallerySection({
                 <article
                   key={item.id}
                   data-gallery-card="true"
-                  className="group surface-solid-dark w-[82vw] max-w-[325px] sm:w-[340px] lg:w-[375px] shrink-0 overflow-hidden rounded-2xl border border-white/10 hover:border-fajar/45 transition-all duration-300 flex flex-col justify-between shadow-[0_18px_42px_rgba(0,0,0,0.55)]"
+                  className="group surface-solid-dark w-[82vw] max-w-[325px] sm:w-[340px] lg:w-[375px] shrink-0 overflow-hidden rounded-2xl border border-kabut-300 hover:border-telaga transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md"
                 >
                   {/* IMAGE WRAPPER WITH SHADOW SKELETON */}
                   <div
+                    data-keep-dark="true"
                     onClick={() => {
                       if (trackDragStateRef.current.moved) {
                         trackDragStateRef.current.moved = false;
@@ -521,16 +522,16 @@ export function TouristSpotGallerySection({
                       setModalImageLoaded(false);
                       setSelectedPhoto(item);
                     }}
-                    className="relative aspect-4/3 overflow-hidden cursor-pointer bg-obsidian"
+                    className="relative aspect-4/3 overflow-hidden cursor-pointer bg-slate-900"
                   >
-                    {/* Shadow Skeleton Saat Gambar Dimuat */}
+                    {/* Skeleton Saat Gambar Dimuat */}
                     <div
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-0 bg-gradient-to-br from-hutan-800 via-obsidian to-telaga-950 transition-opacity duration-500",
+                        "absolute inset-0 bg-gradient-to-br from-slate-200 via-slate-100 to-teal-50 transition-opacity duration-500",
                         isLoaded
                           ? "opacity-0 pointer-events-none"
-                          : "opacity-100 skeleton-shimmer shadow-[inset_0_0_50px_rgba(0,0,0,0.85)]"
+                          : "opacity-100 skeleton-shimmer"
                       )}
                     />
 
@@ -547,10 +548,10 @@ export function TouristSpotGallerySection({
                       }
                       className="object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent opacity-85 group-hover:opacity-70 transition-opacity pointer-events-none" />
 
                     {/* CATEGORY BADGE */}
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-obsidian/85 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-fajar uppercase tracking-wider shadow-md">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/75 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-amber-300 uppercase tracking-wider shadow-sm">
                       <i
                         className="bi bi-geo-alt-fill text-[10px]"
                         aria-hidden="true"
@@ -778,7 +779,7 @@ export function TouristSpotGallerySection({
                   ) : null}
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-heading text-lg sm:text-xl font-bold text-white">
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-kabut">
                       {selectedPhoto.title}
                     </h3>
                     <span className="rounded-full border border-fajar/40 bg-fajar/10 px-3 py-1 text-xs font-bold text-fajar">
@@ -818,7 +819,7 @@ export function TouristSpotGallerySection({
               <div className="surface-solid-dark max-w-lg w-full p-6 sm:p-8 rounded-2xl border border-white/20 shadow-2xl space-y-5 max-h-[90dvh] overflow-y-auto">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white">
+                    <h3 className="font-heading text-lg font-bold text-kabut">
                       {isEn
                         ? "Upload Scenic Spot Photo"
                         : "Unggah Foto Spot Wisata"}

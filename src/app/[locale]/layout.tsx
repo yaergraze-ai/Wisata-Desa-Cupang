@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { AmbientBackground } from "@/components/public/AmbientBackground";
 import { DeferredToaster } from "@/components/shared/DeferredToaster";
 import { PageTransitionWrapper } from "@/components/shared/PageTransitionWrapper";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
@@ -53,7 +52,7 @@ export async function generateMetadata({
     manifest: "/manifest.webmanifest",
     appleWebApp: {
       capable: true,
-      statusBarStyle: "black-translucent",
+      statusBarStyle: "default",
       title: "Wisata Cirebon",
     },
   };
@@ -81,9 +80,9 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
-      className={hasSeenIntro ? "dark wdc-intro-dismissed" : "dark"}
+      className={hasSeenIntro ? "light wdc-intro-dismissed" : "light"}
       suppressHydrationWarning
     >
       <head>
@@ -110,8 +109,7 @@ export default async function LocaleLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-obsidian text-kabut antialiased selection:bg-fajar selection:text-hutan-950 min-h-dvh relative overflow-x-clip transition-colors duration-200">
-        <AmbientBackground />
+      <body className="bg-obsidian text-kabut antialiased selection:bg-telaga-100 selection:text-telaga-900 min-h-dvh relative overflow-x-clip transition-colors duration-200">
         <ThemeProvider>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <PageTransitionWrapper>{children}</PageTransitionWrapper>

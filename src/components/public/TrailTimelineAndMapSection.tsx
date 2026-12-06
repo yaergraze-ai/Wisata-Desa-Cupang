@@ -371,7 +371,7 @@ export function TrailTimelineAndMapSection({
               <i className="bi bi-graph-up-arrow text-sm" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-bold text-white uppercase tracking-wider">
+              <p className="text-xs font-bold text-kabut uppercase tracking-wider">
                 Profil Ketinggian Jalur Pendakian
               </p>
               <p className="text-[11px] text-kabut/70">
@@ -421,27 +421,27 @@ export function TrailTimelineAndMapSection({
             preserveAspectRatio="none"
             className="pointer-events-none absolute top-3 bottom-3 left-2.5 w-3 sm:left-4"
           >
-            <line
-              x1="6"
-              y1="0"
-              x2="6"
-              y2="1000"
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="3"
-              strokeDasharray="6 6"
-            />
-            <line
-              ref={progressLineRef}
-              x1="6"
-              y1="0"
-              x2="6"
-              y2="1000"
-              stroke="#F2A65A"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeDasharray="1000"
-              strokeDashoffset="0"
-            />
+              <line
+                x1="6"
+                y1="0"
+                x2="6"
+                y2="1000"
+                stroke="rgba(17,29,24,0.14)"
+                strokeWidth="3"
+                strokeDasharray="6 6"
+              />
+              <line
+                ref={progressLineRef}
+                x1="6"
+                y1="0"
+                x2="6"
+                y2="1000"
+                stroke="#0F766E"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray="1000"
+                strokeDashoffset="0"
+              />
           </svg>
 
           <div className="space-y-10">
@@ -463,24 +463,24 @@ export function TrailTimelineAndMapSection({
                   key={stage.id}
                   data-timeline-stage=""
                   className={cn(
-                    "relative surface-solid-dark p-6 sm:p-8 transition-all duration-300 rounded-3xl",
+                    "relative surface-solid-dark p-6 sm:p-8 transition-all duration-300 rounded-2xl",
                     isSummit
-                      ? "border-fajar/60 ring-2 ring-fajar/25 bg-gradient-to-br from-white/10 via-obsidian/90 to-fajar/10 shadow-2xl shadow-fajar/15"
+                      ? "border-fajar ring-2 ring-fajar/15 bg-gradient-to-br from-fajar-50/70 via-white to-white shadow-md"
                       : isStageFocused
-                      ? "border-fajar shadow-xl shadow-fajar/10"
-                      : "border-white/10 hover:border-white/20"
+                      ? "border-telaga shadow-md"
+                      : "border-kabut-300 hover:border-telaga"
                   )}
                 >
                   {/* Penanda Bulat Dinamis di Garis SVG */}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute -left-[2.1rem] top-7 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-black shadow-lg transition-transform sm:-left-[2.9rem]",
+                      "absolute -left-[2.1rem] top-7 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-black shadow-sm transition-transform sm:-left-[2.9rem]",
                       isSummit
-                        ? "border-fajar bg-fajar text-obsidian shadow-fajar/50 scale-110"
+                        ? "border-fajar bg-fajar text-white scale-110"
                         : isStageFocused
-                        ? "border-fajar bg-fajar text-obsidian"
-                        : "border-telaga bg-obsidian text-kabut"
+                        ? "border-telaga bg-telaga text-white"
+                        : "border-telaga bg-white text-telaga"
                     )}
                   >
                     {isSummit ? (
@@ -510,8 +510,8 @@ export function TrailTimelineAndMapSection({
                             className={cn(
                               "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase",
                               isSummit
-                                ? "bg-fajar text-obsidian shadow-sm shadow-fajar/30"
-                                : "bg-white/10 border border-white/15 text-fajar"
+                                ? "bg-fajar text-white shadow-xs"
+                                : "bg-fajar-50 border border-fajar-200 text-fajar"
                             )}
                           >
                             <i className="bi bi-geo-alt-fill text-[10px]" aria-hidden="true" />
@@ -539,8 +539,8 @@ export function TrailTimelineAndMapSection({
                       <div>
                         <h3
                           className={cn(
-                            "font-heading text-xl font-bold text-white sm:text-2xl",
-                            isSummit ? "text-fajar drop-shadow-md" : ""
+                            "font-heading text-xl font-bold text-kabut sm:text-2xl",
+                            isSummit ? "text-fajar" : ""
                           )}
                         >
                           {stage.title}
@@ -560,27 +560,27 @@ export function TrailTimelineAndMapSection({
                               type="button"
                               onClick={() => focusPointAndScrollToMap(pt.code)}
                               className={cn(
-                                "rounded-2xl border p-4 text-left transition-all cursor-pointer backdrop-blur-sm",
+                                "rounded-xl border p-4 text-left transition-all cursor-pointer",
                                 isPtFocused
-                                  ? "border-fajar bg-obsidian ring-1 ring-fajar/40 shadow-md shadow-fajar/10"
-                                  : "border-white/10 bg-obsidian/60 hover:border-white/25 hover:bg-obsidian/80"
+                                  ? "border-fajar bg-fajar-50/60 ring-1 ring-fajar/30 shadow-xs"
+                                  : "border-kabut-300 bg-kabut hover:border-telaga hover:bg-white"
                               )}
                             >
                               <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                                <span className="rounded-lg bg-white/10 px-2 py-0.5 text-fajar font-mono">
+                                <span className="rounded-lg bg-white border border-kabut-300 px-2 py-0.5 text-fajar font-mono">
                                   {pt.code}
                                 </span>
-                                <span className="text-white font-mono">
+                                <span className="text-kabut font-mono">
                                   {tHero("elevationUnit", { value: pt.elevationM })}
                                 </span>
                               </div>
-                              <p className="mt-2 font-heading text-base font-bold text-white">
+                              <p className="mt-2 font-heading text-base font-bold text-kabut">
                                 {pt.name}
                               </p>
-                              <p className="mt-1 text-xs text-kabut/70 line-clamp-2">
+                              <p className="mt-1 text-xs text-kabut/75 line-clamp-2">
                                 {pt.note}
                               </p>
-                              <p className="mt-2 text-xs font-semibold text-telaga-300">
+                              <p className="mt-2 text-xs font-semibold text-telaga">
                                 {pt.order === 0
                                   ? tHome("startPoint")
                                   : tHome("distFromPrev", {
@@ -663,7 +663,7 @@ export function TrailTimelineAndMapSection({
 
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           {/* Kanvas Peta Koordinat SVG Interaktif */}
-          <div className="rounded-2xl border border-kabut/20 bg-obsidian p-3 sm:p-4 lg:col-span-7">
+          <div className="rounded-2xl border border-kabut-300 bg-[#f2f7f4] p-3 sm:p-4 lg:col-span-7">
             <svg
               role="img"
               aria-label={tTimeline("svgMapAria")}
@@ -677,7 +677,7 @@ export function TrailTimelineAndMapSection({
                 rx="235"
                 ry="165"
                 fill="none"
-                stroke="rgba(232,241,236,0.07)"
+                stroke="rgba(17,29,24,0.08)"
                 strokeWidth="1.2"
               />
               <ellipse
@@ -686,7 +686,7 @@ export function TrailTimelineAndMapSection({
                 rx="170"
                 ry="118"
                 fill="none"
-                stroke="rgba(47,143,131,0.14)"
+                stroke="rgba(15,118,110,0.16)"
                 strokeWidth="1.2"
               />
               <ellipse
@@ -695,7 +695,7 @@ export function TrailTimelineAndMapSection({
                 rx="110"
                 ry="68"
                 fill="none"
-                stroke="rgba(242,166,90,0.12)"
+                stroke="rgba(180,83,9,0.14)"
                 strokeWidth="1.2"
               />
 
@@ -706,7 +706,7 @@ export function TrailTimelineAndMapSection({
                   y1={connectorLine.y1}
                   x2={connectorLine.x2}
                   y2={connectorLine.y2}
-                  stroke="rgba(232,241,236,0.35)"
+                  stroke="rgba(17,29,24,0.35)"
                   strokeWidth="2.5"
                   strokeDasharray="6 6"
                 />
@@ -718,7 +718,7 @@ export function TrailTimelineAndMapSection({
                   <polyline
                     points={trailPolylinePoints}
                     fill="none"
-                    stroke="rgba(47,143,131,0.28)"
+                    stroke="rgba(15,118,110,0.22)"
                     strokeWidth="22"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -726,7 +726,7 @@ export function TrailTimelineAndMapSection({
                   <polyline
                     points={trailPolylinePoints}
                     fill="none"
-                    stroke="#F2A65A"
+                    stroke="#0F766E"
                     strokeWidth="4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -748,8 +748,8 @@ export function TrailTimelineAndMapSection({
                         cx={pt.svgX}
                         cy={pt.svgY}
                         r="18"
-                        fill="rgba(242,166,90,0.24)"
-                        stroke="#F2A65A"
+                        fill="rgba(180,83,9,0.18)"
+                        stroke="#B45309"
                         strokeWidth="1.5"
                       />
                     ) : null}
@@ -759,18 +759,18 @@ export function TrailTimelineAndMapSection({
                       r={isSelected ? "9" : "7"}
                       fill={
                         isSelected
-                          ? "#F2A65A"
+                          ? "#B45309"
                           : pt.isBatuLawang
-                            ? "#2F8F83"
-                            : "#0F2A24"
+                            ? "#0F766E"
+                            : "#14332A"
                       }
-                      stroke="#E8F1EC"
+                      stroke="#FFFFFF"
                       strokeWidth="2"
                     />
                     <text
                       x={pt.svgX + 12}
                       y={pt.svgY + 4}
-                      fill={isSelected ? "#F2A65A" : "#E8F1EC"}
+                      fill={isSelected ? "#B45309" : "#111D18"}
                       fontSize="12"
                       fontWeight="700"
                     >

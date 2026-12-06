@@ -30,9 +30,10 @@ export function DeferredToaster() {
       position="top-right"
       toastOptions={{
         style: {
-          background: "#0F2A24",
-          color: "#E8F1EC",
-          border: "1px solid #23746A",
+          background: "#FFFFFF",
+          color: "#111D18",
+          border: "1px solid #DCE4DF",
+          boxShadow: "0 10px 28px -8px rgba(17, 29, 24, 0.14)",
         },
       }}
     />

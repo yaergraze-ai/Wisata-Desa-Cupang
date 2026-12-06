@@ -161,12 +161,11 @@ export function CinematicIntro() {
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-obsidian border-b border-white/5 overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]",
+          "pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-obsidian border-b border-kabut-300 overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]",
           isClosing ? "-translate-y-full" : "translate-y-0"
         )}
       >
-        <div className="absolute inset-0 bg-topo-contour opacity-25" />
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-[640px] rounded-full bg-[radial-gradient(circle,rgba(242,166,90,0.18)_0%,transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 bg-topo-contour" />
       </div>
 
       {/* Panel Tirai Bawah dengan Siluet Pegunungan Berlapis (Membuka ke Bawah Saat Selesai) */}
@@ -177,8 +176,7 @@ export function CinematicIntro() {
           isClosing ? "translate-y-full" : "translate-y-0"
         )}
       >
-        <div className="absolute inset-0 bg-topo-contour opacity-25" />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-72 w-[680px] rounded-full bg-[radial-gradient(circle,rgba(47,143,131,0.22)_0%,transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 bg-topo-contour" />
 
         {/* Siluet SVG 3 Lapis Tebing Batu Lawang & Puncak Gunung Bendera */}
         <svg
@@ -188,15 +186,15 @@ export function CinematicIntro() {
         >
           <path
             d="M0,320 L0,210 L180,150 L340,195 L540,95 L720,165 L920,78 L1140,155 L1310,115 L1440,170 L1440,320 Z"
-            fill="rgba(15, 42, 36, 0.55)"
+            fill="#e2ece7"
           />
           <path
             d="M0,320 L0,240 L210,185 L410,225 L620,135 L790,195 L990,128 L1210,190 L1440,150 L1440,320 Z"
-            fill="rgba(47, 143, 131, 0.22)"
+            fill="#b8d9cd"
           />
           <path
             d="M0,320 L0,268 L260,220 L480,255 L720,182 L960,242 L1190,205 L1440,245 L1440,320 Z"
-            fill="rgba(8, 17, 14, 0.92)"
+            fill="#0f766e"
           />
         </svg>
       </div>
@@ -206,7 +204,7 @@ export function CinematicIntro() {
         type="button"
         onClick={finishIntro}
         className={cn(
-          "absolute top-5 right-5 sm:top-7 sm:right-8 z-30 inline-flex min-h-[42px] items-center justify-center rounded-full border border-white/20 bg-obsidian/85 px-4 py-2 text-xs font-bold tracking-wider text-kabut uppercase backdrop-blur-md transition-all hover:border-fajar hover:bg-fajar hover:text-obsidian shadow-lg cursor-pointer",
+          "absolute top-5 right-5 sm:top-7 sm:right-8 z-30 inline-flex min-h-[42px] items-center justify-center rounded-full border border-kabut-300 bg-white px-4 py-2 text-xs font-bold tracking-wider text-kabut uppercase transition-all hover:border-telaga hover:bg-telaga-50 hover:text-telaga shadow-sm cursor-pointer",
           isClosing ? "opacity-0 pointer-events-none" : "opacity-100"
         )}
       >
@@ -224,19 +222,18 @@ export function CinematicIntro() {
       >
         {/* Emblem Kompas & Cincin Kontur Berputar */}
         <div className="relative mb-6 flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center">
-          <div className="absolute inset-0 rounded-full border border-dashed border-fajar/45 shadow-[0_0_40px_rgba(242,166,90,0.18)] animate-[spin_12s_linear_infinite]" />
-          <div className="absolute inset-2.5 rounded-full border border-telaga-400/40 animate-[spin_9s_linear_infinite_reverse]" />
-          <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl border border-fajar/50 bg-gradient-to-br from-hutan via-obsidian to-telaga-950 text-fajar shadow-[0_12px_32px_rgba(0,0,0,0.75)]">
+          <div className="absolute inset-0 rounded-full border border-dashed border-fajar-500/50 animate-[spin_12s_linear_infinite]" />
+          <div className="absolute inset-2.5 rounded-full border border-telaga-500/45 animate-[spin_9s_linear_infinite_reverse]" />
+          <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl border border-telaga-700 bg-telaga text-white shadow-md">
             <i
-              className="bi bi-compass-fill text-2xl sm:text-3xl drop-shadow-[0_0_12px_rgba(242,166,90,0.5)]"
+              className="bi bi-compass-fill text-2xl sm:text-3xl"
               aria-hidden="true"
             />
-            <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-fajar shadow-[0_0_10px_#f2a65a]" />
           </div>
         </div>
 
         {/* Eyebrow Lokasi */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-fajar/35 bg-hutan/80 px-4 py-1.5 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] text-fajar uppercase shadow-md backdrop-blur-md">
+        <div className="inline-flex items-center gap-2 rounded-full border border-fajar-200 bg-fajar-50 px-4 py-1.5 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] text-fajar uppercase shadow-xs">
           <i className="bi bi-geo-alt-fill text-xs" aria-hidden="true" />
           <span>
             {isEn
@@ -248,7 +245,7 @@ export function CinematicIntro() {
         {/* Judul Display */}
         <h2 className="mt-4 font-heading text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-kabut leading-[1.08]">
           <span className="block">Batu Lawang</span>
-          <span className="mt-1 block text-fajar drop-shadow-[0_4px_24px_rgba(242,166,90,0.28)]">
+          <span className="mt-1 block text-telaga">
             &amp; Gunung Bendera
           </span>
         </h2>
@@ -260,10 +257,10 @@ export function CinematicIntro() {
         </p>
 
         {/* Panel Telemetri Altimeter & Pos Jalur */}
-        <div className="mt-7 w-full max-w-sm rounded-2xl border border-white/15 bg-obsidian/85 p-4 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+        <div className="mt-7 w-full max-w-sm rounded-2xl border border-kabut-300 bg-white p-4 shadow-lg">
           <div className="flex items-baseline justify-between gap-3">
             <div className="text-left min-w-0">
-              <p className="text-[10px] font-bold tracking-widest text-telaga-300 uppercase">
+              <p className="text-[10px] font-bold tracking-widest text-telaga uppercase">
                 {isEn ? "TRAIL CHECKPOINT" : "POS KORIDOR JALUR"}
               </p>
               <p className="mt-0.5 text-xs font-bold text-kabut truncate">
@@ -281,10 +278,10 @@ export function CinematicIntro() {
           </div>
 
           {/* Bar Progres dengan Penanda 4 Pos */}
-          <div className="mt-3 relative h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="mt-3 relative h-2 w-full overflow-hidden rounded-full bg-kabut-200">
             <div
               style={{ transform: `scaleX(${progressPct / 100})` }}
-              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-telaga via-fajar to-amber-300 transition-transform duration-75 ease-out"
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-telaga to-fajar transition-transform duration-75 ease-out"
             />
           </div>
 

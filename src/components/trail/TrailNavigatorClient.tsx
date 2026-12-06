@@ -720,6 +720,7 @@ ${trackPointsXml}
       {telemetry?.isOffTrail ? (
         <div
           data-testid="off-trail-alert-banner"
+          data-keep-dark="true"
           className="rounded-2xl border-4 border-red-500 bg-[#2E0808] p-5 text-white shadow-2xl animate-pulse"
         >
           <div className="flex items-start gap-4">
@@ -743,7 +744,7 @@ ${trackPointsXml}
       ) : null}
 
       {/* HEADER NAVIGATOR & BADGE STATUS */}
-      <section className="rounded-3xl border-2 border-kabut/20 bg-obsidian p-5 sm:p-7">
+      <section className="rounded-3xl border border-kabut-300 bg-white p-5 sm:p-7 shadow-xs">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -837,7 +838,10 @@ ${trackPointsXml}
       </section>
 
       {/* CONTAINER PETA MAPLIBRE GL PENUH */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-kabut/25 bg-black shadow-2xl">
+      <section
+        data-keep-dark="true"
+        className="relative overflow-hidden rounded-3xl border border-kabut-300 bg-slate-900 shadow-lg"
+      >
         {/* BILAH KONTROL LAPISAN SATELIT & ORIENTASI NANJAK (§6.F) */}
         <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2 pointer-events-auto">
           {/* Toggle Layer: Satelit HD / Topografi */}

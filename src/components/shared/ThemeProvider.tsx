@@ -2,17 +2,17 @@
 
 import { createContext, useContext, useEffect } from "react";
 
-export type ThemeMode = "dark";
+export type ThemeMode = "light";
 
 interface ThemeContextValue {
-  theme: "dark";
-  resolvedTheme: "dark";
+  theme: "light";
+  resolvedTheme: "light";
   setTheme: (mode: ThemeMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
-  resolvedTheme: "dark",
+  theme: "light",
+  resolvedTheme: "light",
   setTheme: () => {},
 });
 
@@ -20,9 +20,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       localStorage.removeItem("wdc_theme");
-      document.documentElement.classList.add("dark");
-      document.documentElement.classList.remove("light");
-      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.classList.add("light");
+      document.documentElement.classList.remove("dark");
+      document.documentElement.setAttribute("data-theme", "light");
 
       const cookieSeen = document.cookie.includes("wdc_intro_seen=true");
       const sessionSeen = sessionStorage.getItem("wdc_intro_done") === "1";
@@ -43,8 +43,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider
       value={{
-        theme: "dark",
-        resolvedTheme: "dark",
+        theme: "light",
+        resolvedTheme: "light",
         setTheme: () => {},
       }}
     >

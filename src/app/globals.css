@@ -13,53 +13,50 @@
 /* Aksesibilitas WCAG AA: Fokus terlihat jelas diatur di @layer base pada tokens.css */
 
 /* ==========================================================================
- * KUSTOMISASI SCROLLBAR MODERN & ELEGAN (Webkit, Blink & Firefox)
- * Memberikan tampilan scrollbar ramping, bergradasi obsidian-emerald-fajar
+ * SCROLLBAR MINIMALIS TEMA CERAH ALAMI (Webkit, Blink & Firefox)
  * ========================================================================== */
 
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #2563eb #05070e;
+  scrollbar-color: #c5d1cb #f8f9f7;
   scroll-behavior: smooth;
 }
 
 /* Chrome, Edge, Safari, Opera (Webkit/Blink) */
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05070e;
+  background: #f8f9f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #1e293b 0%, #2563eb 100%);
+  background: #c5d1cb;
   border-radius: 9999px;
-  border: 2px solid #05070e;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  border: 2px solid #f8f9f7;
+  transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #3b82f6 0%, #f59e0b 100%);
-  border-color: #0b1020;
+  background: #899d94;
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: #f59e0b;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+  background: #0f766e;
 }
 
 ::-webkit-scrollbar-corner {
-  background: #05070e;
+  background: #f8f9f7;
 }
 
 /* Scrollbar khusus untuk kontainer scroll internal (modal, tabel, drawer) */
 .custom-scroll,
 [data-scrollable="true"] {
   scrollbar-width: thin;
-  scrollbar-color: #24483e transparent;
+  scrollbar-color: #cbd5cf transparent;
 }
 
 .custom-scroll::-webkit-scrollbar,
@@ -75,78 +72,13 @@ html {
 
 .custom-scroll::-webkit-scrollbar-thumb,
 [data-scrollable="true"]::-webkit-scrollbar-thumb {
-  background: #24483e;
+  background: #cbd5cf;
   border-radius: 9999px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb:hover,
 [data-scrollable="true"]::-webkit-scrollbar-thumb:hover {
-  background: #f2a65a;
-}
-
-/* ==========================================================================
- * AMBIENT GLOW ORBS & ATMOSFER GELAP MEWAH (AL-FARI PORTFOLIO STYLE)
- * Mengapung lembut di latar belakang untuk memberikan kedalaman 3D neon
- * ========================================================================== */
-
-.ambient-container {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-  isolation: isolate;
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  will-change: transform, opacity;
-  pointer-events: none;
-  opacity: 0.45;
-  animation: ambientFloat 14s ease-in-out infinite alternate;
-}
-
-.ambient-orb-one {
-  width: clamp(280px, 35vw, 540px);
-  height: clamp(280px, 35vw, 540px);
-  background: radial-gradient(circle, rgba(242, 166, 90, 0.28) 0%, rgba(242, 166, 90, 0) 70%);
-  top: 4%;
-  left: -10%;
-  animation-duration: 16s;
-}
-
-.ambient-orb-two {
-  width: clamp(300px, 40vw, 600px);
-  height: clamp(300px, 40vw, 600px);
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(37, 99, 235, 0) 70%);
-  top: 36%;
-  right: -12%;
-  animation-duration: 20s;
-  animation-delay: -5s;
-}
-
-.ambient-orb-three {
-  width: clamp(240px, 30vw, 480px);
-  height: clamp(240px, 30vw, 480px);
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, rgba(14, 165, 233, 0) 70%);
-  bottom: 8%;
-  left: 20%;
-  animation-duration: 18s;
-  animation-delay: -10s;
-}
-
-@keyframes ambientFloat {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(30px, -25px, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-25px, 20px, 0) scale(0.94);
-  }
+  background: #0f766e;
 }
 
 @keyframes qrScanLaser {
@@ -169,7 +101,7 @@ html {
 }
 
 /* ==========================================================================
- * SHADOW SKELETON SHIMMER & SMOOTH PAGE TRANSITION
+ * SKELETON SHIMMER TERANG & TRANSISI HALAMAN HALUS
  * Hanya menganimasikan transform dan opacity untuk performa GPU 60fps
  * ========================================================================== */
 
@@ -185,10 +117,10 @@ html {
 @keyframes skeletonPulseSoft {
   0%,
   100% {
-    opacity: 0.92;
+    opacity: 0.96;
   }
   50% {
-    opacity: 0.62;
+    opacity: 0.68;
   }
 }
 
@@ -204,22 +136,15 @@ html {
 .skeleton-shadow-panel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(15, 42, 36, 0.55) 48%,
-    rgba(8, 17, 14, 0.92) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.18),
-    0 22px 54px -10px rgba(0, 0, 0, 0.82);
+  background: #ffffff;
+  border: 1px solid #dce4df;
+  box-shadow: 0 8px 24px -10px rgba(17, 29, 24, 0.08);
 }
 
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
-  animation: skeletonPulseSoft 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: skeletonPulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .skeleton-shimmer::after {
@@ -229,8 +154,7 @@ html {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(232, 241, 236, 0.08) 40%,
-    rgba(242, 166, 90, 0.12) 52%,
+    rgba(255, 255, 255, 0.72) 50%,
     transparent 100%
   );
   transform: translate3d(-100%, 0, 0);
@@ -239,13 +163,10 @@ html {
 }
 
 .animate-page-smooth-in {
-  animation: pageSmoothEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pageSmoothEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-orb {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }

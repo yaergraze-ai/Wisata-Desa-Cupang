@@ -41,14 +41,12 @@ export function PerforatedTicketCard({
 
   const statusBadgeClass =
     ticket.status !== TicketStatus.ACTIVE
-      ? isWhite
-        ? "bg-red-100 text-red-900 border-red-300"
-        : "bg-red-950/80 text-red-200 border-red-500/40"
+      ? "bg-red-50 text-red-700 border-red-200"
       : isUsed
-        ? "bg-zinc-800 text-zinc-300 border-zinc-600 font-extrabold"
+        ? "bg-stone-200 text-stone-700 border-stone-300 font-extrabold"
         : isWhite
-          ? "bg-[#195E56] text-[#F6FAF8] border-[#195E56]"
-          : "bg-telaga-950 text-telaga-200 border-telaga-400/50";
+          ? "bg-white/15 text-white border-white/30"
+          : "bg-amber-400/20 text-amber-200 border-amber-300/40";
 
   const visitDateFormatted = formatVisitDateDisplay(
     ticket.visitDateYmd,
@@ -80,23 +78,24 @@ export function PerforatedTicketCard({
     <article
       data-testid={`wallet-ticket-${ticket.publicCode}`}
       className={cn(
-        "relative overflow-hidden rounded-3xl border-2 shadow-xl transition-all",
+        "relative overflow-hidden rounded-3xl border-2 shadow-sm transition-all",
         isUsed
-          ? "border-zinc-700/80 bg-[#14161b] text-zinc-300 shadow-md"
+          ? "border-stone-300 bg-[#f4f5f4] text-stone-700"
           : isWhite
-            ? "border-[#195E56] bg-[#F6FAF8] text-obsidian"
-            : "border-telaga-500 bg-hutan text-kabut"
+            ? "border-[#0f766e] bg-[#ffffff] text-obsidian"
+            : "border-[#b45309] bg-[#fffdf9] text-obsidian"
       )}
     >
       {/* Pita Tajuk Atas */}
       <div
+        data-keep-dark={!isUsed ? "true" : undefined}
         className={cn(
           "flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 sm:px-6",
           isUsed
-            ? "bg-[#1c1f26] text-zinc-400 border-b border-zinc-700/60"
+            ? "bg-stone-200 text-stone-700 border-b border-stone-300"
             : isWhite
-              ? "bg-[#195E56] text-[#F6FAF8]"
-              : "border-b border-kabut/15 bg-obsidian text-kabut"
+              ? "bg-[#0f766e] text-white"
+              : "bg-[#14332a] text-white"
         )}
       >
         <div className="flex items-center gap-2">
@@ -104,10 +103,10 @@ export function PerforatedTicketCard({
             className={cn(
               "bi text-base",
               isUsed
-                ? "bi-archive-fill text-zinc-400"
+                ? "bi-archive-fill text-stone-600"
                 : isWhite
-                  ? "bi-ticket-perforated-fill text-fajar"
-                  : "bi-ticket-detailed text-fajar"
+                  ? "bi-ticket-perforated-fill text-amber-300"
+                  : "bi-ticket-detailed text-amber-300"
             )}
             aria-hidden="true"
           />
@@ -125,10 +124,10 @@ export function PerforatedTicketCard({
             className={cn(
               "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold",
               isUsed
-                ? "bg-zinc-800 text-zinc-300 border border-zinc-700"
+                ? "bg-white text-stone-700 border border-stone-300"
                 : isWhite
-                  ? "bg-obsidian/25 text-[#F6FAF8]"
-                  : "bg-hutan text-fajar border border-fajar/35"
+                  ? "bg-white/15 text-white border border-white/25"
+                  : "bg-white/10 text-amber-300 border border-amber-300/35"
             )}
           >
             <i className="bi bi-people-fill" aria-hidden="true" />
@@ -151,12 +150,12 @@ export function PerforatedTicketCard({
           <p
             className={cn(
               "text-[11px] font-bold tracking-wider uppercase",
-              isUsed ? "text-zinc-500" : isWhite ? "text-[#195E56]" : "text-kabut/70"
+              isUsed ? "text-stone-600" : isWhite ? "text-[#0f766e]" : "text-[#b45309]"
             )}
           >
             {t("fieldTicketCode")}
           </p>
-          <p className="mt-0.5 font-mono text-lg font-extrabold tracking-tight">
+          <p className="mt-0.5 font-mono text-lg font-extrabold tracking-tight text-obsidian">
             {ticket.publicCode}
           </p>
         </div>
@@ -165,7 +164,7 @@ export function PerforatedTicketCard({
           <p
             className={cn(
               "text-[11px] font-bold tracking-wider uppercase",
-              isUsed ? "text-zinc-500" : isWhite ? "text-[#195E56]" : "text-kabut/70"
+              isUsed ? "text-stone-600" : isWhite ? "text-[#0f766e]" : "text-[#b45309]"
             )}
           >
             {t("fieldVisitDate")}
@@ -173,7 +172,7 @@ export function PerforatedTicketCard({
           <p
             className={cn(
               "mt-0.5 font-heading text-base font-bold",
-              isUsed ? "text-zinc-300" : isWhite ? "text-obsidian" : "text-fajar"
+              isUsed ? "text-stone-800" : isWhite ? "text-obsidian" : "text-[#b45309]"
             )}
           >
             {visitDateFormatted}
@@ -184,16 +183,16 @@ export function PerforatedTicketCard({
           <p
             className={cn(
               "text-[11px] font-bold tracking-wider uppercase",
-              isUsed ? "text-zinc-500" : isWhite ? "text-[#195E56]" : "text-kabut/70"
+              isUsed ? "text-stone-600" : isWhite ? "text-[#0f766e]" : "text-[#b45309]"
             )}
           >
             {t("fieldHolder")}
           </p>
-          <p className="mt-0.5 text-sm font-semibold">{ticket.visitorName}</p>
+          <p className="mt-0.5 text-sm font-semibold text-obsidian">{ticket.visitorName}</p>
           <p
             className={cn(
               "text-xs",
-              isUsed ? "text-zinc-400" : isWhite ? "text-obsidian/75" : "text-kabut/75"
+              isUsed ? "text-stone-600" : "text-kabut/75"
             )}
           >
             {ticket.visitorWhatsapp}
@@ -204,18 +203,18 @@ export function PerforatedTicketCard({
           <p
             className={cn(
               "text-[11px] font-bold tracking-wider uppercase",
-              isUsed ? "text-zinc-500" : isWhite ? "text-[#195E56]" : "text-kabut/70"
+              isUsed ? "text-stone-600" : isWhite ? "text-[#0f766e]" : "text-[#b45309]"
             )}
           >
             {t("fieldOrderNo")} / {t("fieldTariff")}
           </p>
-          <p className="mt-0.5 font-mono text-xs font-bold">
+          <p className="mt-0.5 font-mono text-xs font-bold text-obsidian">
             {ticket.orderNumber}
           </p>
           <p
             className={cn(
               "mt-0.5 text-xs font-semibold",
-              isUsed ? "text-zinc-400" : isWhite ? "text-[#195E56]" : "text-telaga-200"
+              isUsed ? "text-stone-600" : "text-[#0f766e]"
             )}
           >
             {formatRupiah(ticket.subtotal, locale)} ({ticket.admitCount}×{" "}
@@ -231,10 +230,10 @@ export function PerforatedTicketCard({
           className={cn(
             "mx-2 w-full border-t-2 border-dashed",
             isUsed
-              ? "border-zinc-700/60"
+              ? "border-stone-300"
               : isWhite
-                ? "border-[#195E56]/45"
-                : "border-telaga-400/40"
+                ? "border-[#0f766e]/40"
+                : "border-[#b45309]/40"
           )}
         />
         <span className="-mr-3.5 h-7 w-7 shrink-0 rounded-full border-l-2 border-inherit bg-obsidian" />
@@ -242,7 +241,7 @@ export function PerforatedTicketCard({
 
       {/* Bagian Bawah: QR Besar & Checklist Gerbang */}
       <div className="flex flex-col gap-5 px-5 pt-3 pb-6 sm:flex-row sm:items-center sm:px-6">
-        <div className="relative mx-auto shrink-0 rounded-2xl border-2 border-zinc-700/60 bg-white p-3 shadow-sm sm:mx-0 overflow-hidden">
+        <div className="relative mx-auto shrink-0 rounded-2xl border-2 border-kabut-300 bg-white p-3 shadow-xs sm:mx-0 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={ticket.qrDataUrl}
@@ -256,12 +255,15 @@ export function PerforatedTicketCard({
           />
 
           {isUsed ? (
-            <div className="absolute inset-0 flex items-center justify-center p-2 bg-black/40 backdrop-blur-[1px]">
-              <div className="rounded-xl border-2 border-zinc-500 bg-zinc-950/90 px-3 py-1.5 text-center shadow-2xl -rotate-12">
-                <span className="block text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+            <div
+              data-keep-dark="true"
+              className="absolute inset-0 flex items-center justify-center p-2 bg-slate-900/45 backdrop-blur-[1px]"
+            >
+              <div className="rounded-xl border-2 border-stone-400 bg-slate-900/90 px-3 py-1.5 text-center shadow-lg -rotate-12">
+                <span className="block text-[9px] font-black tracking-widest text-stone-300 uppercase">
                   ARSIP RESMI
                 </span>
-                <span className="block text-xs font-black tracking-wider text-zinc-100 uppercase">
+                <span className="block text-xs font-black tracking-wider text-white uppercase">
                   TELAH TERPAKAI
                 </span>
               </div>
@@ -274,7 +276,7 @@ export function PerforatedTicketCard({
             <p
               className={cn(
                 "text-xs font-bold tracking-wider uppercase",
-                isUsed ? "text-zinc-400" : isWhite ? "text-[#195E56]" : "text-fajar"
+                isUsed ? "text-stone-600" : isWhite ? "text-[#0f766e]" : "text-[#b45309]"
               )}
             >
               {t("gatesChecklistLabel")}
@@ -294,13 +296,11 @@ export function PerforatedTicketCard({
                       "flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
                       scan
                         ? isUsed
-                          ? "border-zinc-700 bg-zinc-900/80 text-zinc-300"
+                          ? "border-stone-300 bg-white text-stone-700"
                           : isWhite
-                            ? "border-[#195E56] bg-[#195E56]/12 text-obsidian"
-                            : "border-telaga-400/50 bg-obsidian/70 text-telaga-200"
-                        : isWhite
-                          ? "border-obsidian/15 bg-white text-obsidian"
-                          : "border-kabut/15 bg-obsidian/45 text-kabut"
+                            ? "border-[#0f766e] bg-[#f0fdfa] text-obsidian"
+                            : "border-emerald-300 bg-emerald-50 text-emerald-900"
+                        : "border-kabut-300 bg-white text-obsidian"
                     )}
                   >
                     <span className="inline-flex items-center gap-1.5 font-bold">
@@ -308,14 +308,16 @@ export function PerforatedTicketCard({
                         className={cn(
                           "bi",
                           scan
-                            ? "bi-check-circle-fill text-zinc-400"
-                            : "bi-qr-code-scan"
+                            ? isUsed
+                              ? "bi-check-circle-fill text-stone-600"
+                              : "bi-check-circle-fill text-emerald-700"
+                            : "bi-qr-code-scan text-telaga"
                         )}
                         aria-hidden="true"
                       />
                       <span>{gateTitle}</span>
                     </span>
-                    <span className="font-semibold text-zinc-400">
+                    <span className={cn("font-semibold", isUsed ? "text-stone-600" : "text-kabut/75")}>
                       {scan
                         ? t("gateScanned", {
                             time: formatTimestampWib(
@@ -333,12 +335,12 @@ export function PerforatedTicketCard({
 
           {/* Pemberitahuan Retensi Otomatis 30 Hari */}
           {isUsed ? (
-            <div className="rounded-xl border border-zinc-700/60 bg-zinc-900/70 p-3 text-xs space-y-1">
-              <div className="flex items-center gap-1.5 text-zinc-300 font-bold">
-                <i className="bi bi-clock-history text-zinc-400" aria-hidden="true" />
+            <div className="rounded-xl border border-stone-300 bg-white p-3 text-xs space-y-1">
+              <div className="flex items-center gap-1.5 text-stone-800 font-bold">
+                <i className="bi bi-clock-history text-stone-600" aria-hidden="true" />
                 <span>Arsip Tiket Terpakai</span>
               </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
+              <p className="text-[11px] text-stone-600 leading-relaxed">
                 Tiket ini telah dipindai di gerbang masuk. Sesuai kebijakan retensi otomatis, arsip tiket terpakai akan dibersihkan dari basis data setelah 30 hari.
               </p>
             </div>
@@ -350,12 +352,7 @@ export function PerforatedTicketCard({
               ticket.hasReview ? (
                 <span
                   data-testid="review-submitted-badge"
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold border",
-                    isWhite
-                      ? "bg-[#195E56]/15 text-[#195E56] border-[#195E56]/30"
-                      : "bg-fajar/20 text-fajar border-fajar/40"
-                  )}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold border bg-telaga-50 text-telaga-800 border-telaga-200"
                 >
                   <i className="bi bi-patch-check-fill" aria-hidden="true" />
                   <span>{t("reviewSubmittedBadge")}</span>
@@ -365,9 +362,9 @@ export function PerforatedTicketCard({
                   type="button"
                   data-testid="write-review-btn"
                   onClick={() => onWriteReview(ticket)}
-                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-transform hover:scale-105 shadow-sm bg-fajar text-obsidian hover:bg-fajar/90"
+                  className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors shadow-xs bg-[#b45309] text-white hover:bg-[#92400e]"
                 >
-                  <i className="bi bi-star-fill text-amber-900" aria-hidden="true" />
+                  <i className="bi bi-star-fill text-amber-200" aria-hidden="true" />
                   <span>{t("writeReviewBtn")}</span>
                 </button>
               ) : null
@@ -379,10 +376,10 @@ export function PerforatedTicketCard({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors",
                   isUsed
-                    ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                    ? "bg-stone-700 text-white hover:bg-stone-800"
                     : isWhite
-                      ? "bg-[#195E56] text-[#F6FAF8] hover:bg-obsidian"
-                      : "bg-fajar text-obsidian hover:bg-fajar/90"
+                      ? "bg-[#0f766e] text-white hover:bg-[#115e59]"
+                      : "bg-[#b45309] text-white hover:bg-[#92400e]"
                 )}
               >
                 <i className="bi bi-file-earmark-pdf-fill" aria-hidden="true" />
@@ -401,10 +398,10 @@ export function PerforatedTicketCard({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors",
                 isUsed
-                  ? "border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
+                  ? "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"
                   : isWhite
-                    ? "border-[#195E56] bg-white text-[#195E56] hover:bg-[#195E56]/10"
-                    : "border-kabut/25 bg-obsidian/70 text-kabut hover:border-fajar"
+                    ? "border-[#0f766e] bg-white text-[#0f766e] hover:bg-telaga-50"
+                    : "border-[#b45309] bg-white text-[#b45309] hover:bg-fajar-50"
               )}
             >
               <i className="bi bi-download" aria-hidden="true" />
@@ -418,10 +415,8 @@ export function PerforatedTicketCard({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors",
                 isUsed
-                  ? "border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
-                  : isWhite
-                    ? "border-obsidian/20 bg-white text-obsidian hover:border-[#195E56]"
-                    : "border-kabut/25 bg-obsidian/70 text-kabut hover:border-telaga-300"
+                  ? "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"
+                  : "border-kabut-300 bg-white text-obsidian hover:border-[#0f766e] hover:text-[#0f766e]"
               )}
             >
               <i className="bi bi-whatsapp" aria-hidden="true" />

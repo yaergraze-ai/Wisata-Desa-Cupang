@@ -148,8 +148,8 @@ export default async function HomePage({
                       <span
                         className={
                           isPutih
-                            ? "inline-flex items-center gap-1.5 rounded-full bg-hutan px-3.5 py-1 text-xs font-bold text-fajar shadow-sm"
-                            : "inline-flex items-center gap-1.5 rounded-full bg-obsidian/80 border border-telaga px-3.5 py-1 text-xs font-semibold text-kabut shadow-sm"
+                            ? "inline-flex items-center gap-1.5 rounded-full bg-telaga px-3.5 py-1 text-xs font-bold text-white shadow-xs"
+                            : "inline-flex items-center gap-1.5 rounded-full bg-fajar-50 border border-fajar-200 px-3.5 py-1 text-xs font-bold text-fajar shadow-xs"
                         }
                       >
                         <i
@@ -217,8 +217,8 @@ export default async function HomePage({
                                 key={g}
                                 className={
                                   isPutih
-                                    ? "rounded-md bg-hutan/10 border border-hutan/25 px-2.5 py-1 text-hutan"
-                                    : "rounded-md bg-obsidian/70 border border-kabut/20 px-2.5 py-1 text-kabut"
+                                    ? "rounded-md bg-telaga-50 border border-telaga-200 px-2.5 py-1 text-telaga-800"
+                                    : "rounded-md bg-kabut-200 border border-kabut-300 px-2.5 py-1 text-kabut"
                                 }
                               >
                                 {g === GateType.GERBANG_BATU_LAWANG
@@ -245,8 +245,8 @@ export default async function HomePage({
                                 key={slug}
                                 className={
                                   isPutih
-                                    ? "rounded-md bg-telaga-800 text-kabut px-2.5 py-1"
-                                    : "rounded-md bg-hutan-950 border border-telaga-700 text-kabut px-2.5 py-1"
+                                    ? "rounded-md bg-telaga-700 text-white px-2.5 py-1"
+                                    : "rounded-md bg-telaga-50 border border-telaga-200 text-telaga-800 px-2.5 py-1"
                                 }
                               >
                                 {destinationNameBySlug.get(slug) ?? slug}
@@ -313,12 +313,12 @@ export default async function HomePage({
                 return (
                   <article
                     key={dest.id}
-                    className="group surface-solid-dark p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1 hover:border-fajar/45 hover:shadow-[0_22px_50px_rgba(0,0,0,0.65)]"
+                    className="group surface-solid-dark p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-telaga hover:shadow-md"
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-fajar/40 bg-gradient-to-br from-fajar/25 via-hutan to-obsidian text-fajar shadow-[0_8px_20px_rgba(242,166,90,0.2)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fajar-200 bg-fajar-50 text-fajar transition-transform duration-300 group-hover:scale-105">
                             <i
                               className={
                                 isBendera
@@ -327,13 +327,12 @@ export default async function HomePage({
                               }
                               aria-hidden="true"
                             />
-                            <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-fajar shadow-[0_0_8px_#f2a65a]" />
                           </span>
                           <h3 className="font-heading text-xl font-bold text-kabut">
                             {dest.name}
                           </h3>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-obsidian/90 border border-telaga-700 px-3 py-1.5 text-xs font-semibold text-fajar shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-telaga-50 border border-telaga-200 px-3 py-1.5 text-xs font-semibold text-telaga-800">
                           <i
                             className="bi bi-arrow-up-right-circle"
                             aria-hidden="true"
@@ -384,10 +383,9 @@ export default async function HomePage({
               {tHome("rulesHeading")}
             </h2>
             <div className="mt-5 grid gap-4 sm:gap-5 md:grid-cols-3">
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fajar/45 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fajar/25 via-obsidian to-telaga-950 border border-fajar/45 text-fajar shadow-[0_8px_22px_rgba(242,166,90,0.22)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-fajar hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fajar-50 border border-fajar-200 text-fajar transition-transform duration-300 group-hover:scale-105">
                   <i className="bi bi-qr-code-scan text-xl" aria-hidden="true" />
-                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-fajar shadow-[0_0_8px_#f2a65a]" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tHome("rule1Title")}
@@ -397,10 +395,9 @@ export default async function HomePage({
                 </p>
               </article>
 
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-telaga-400/50 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-telaga/35 via-obsidian to-hutan border border-telaga-400/50 text-telaga-200 shadow-[0_8px_22px_rgba(47,143,131,0.28)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-telaga hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-telaga-50 border border-telaga-200 text-telaga transition-transform duration-300 group-hover:scale-105">
                   <i className="bi bi-people-fill text-xl" aria-hidden="true" />
-                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-telaga-300 shadow-[0_0_8px_#2f8f83]" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tHome("rule2Title")}
@@ -413,13 +410,12 @@ export default async function HomePage({
                 </p>
               </article>
 
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fajar/45 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fajar/25 via-obsidian to-telaga-950 border border-fajar/45 text-fajar shadow-[0_8px_22px_rgba(242,166,90,0.22)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-fajar hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fajar-50 border border-fajar-200 text-fajar transition-transform duration-300 group-hover:scale-105">
                   <i
                     className="bi bi-hourglass-split text-xl"
                     aria-hidden="true"
                   />
-                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-fajar shadow-[0_0_8px_#f2a65a]" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tHome("rule3Title")}
@@ -455,10 +451,9 @@ export default async function HomePage({
             </h2>
 
             <div className="mt-6 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fajar/45 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fajar/25 via-obsidian to-telaga-950 border border-fajar/45 text-fajar shadow-[0_8px_22px_rgba(242,166,90,0.22)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-fajar hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fajar-50 border border-fajar-200 text-fajar transition-transform duration-300 group-hover:scale-105">
                   <i className="bi bi-p-circle-fill text-xl" aria-hidden="true" />
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-fajar" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tFac("f1Title")}
@@ -468,13 +463,12 @@ export default async function HomePage({
                 </p>
               </article>
 
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-telaga-400/50 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-telaga/35 via-obsidian to-hutan border border-telaga-400/50 text-telaga-200 shadow-[0_8px_22px_rgba(47,143,131,0.28)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-telaga hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-telaga-50 border border-telaga-200 text-telaga transition-transform duration-300 group-hover:scale-105">
                   <i
                     className="bi bi-signpost-2-fill text-xl"
                     aria-hidden="true"
                   />
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-telaga-300" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tFac("f2Title")}
@@ -484,13 +478,12 @@ export default async function HomePage({
                 </p>
               </article>
 
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-fajar/45 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fajar/25 via-obsidian to-telaga-950 border border-fajar/45 text-fajar shadow-[0_8px_22px_rgba(242,166,90,0.22)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-fajar hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-fajar-50 border border-fajar-200 text-fajar transition-transform duration-300 group-hover:scale-105">
                   <i
                     className="bi bi-house-heart-fill text-xl"
                     aria-hidden="true"
                   />
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-fajar" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tFac("f3Title")}
@@ -500,13 +493,12 @@ export default async function HomePage({
                 </p>
               </article>
 
-              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-1 hover:border-telaga-400/50 hover:shadow-[0_20px_44px_rgba(0,0,0,0.6)]">
-                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-telaga/35 via-obsidian to-hutan border border-telaga-400/50 text-telaga-200 shadow-[0_8px_22px_rgba(47,143,131,0.28)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+              <article className="group surface-solid-dark p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-telaga hover:shadow-md">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-telaga-50 border border-telaga-200 text-telaga transition-transform duration-300 group-hover:scale-105">
                   <i
                     className="bi bi-shield-fill-check text-xl"
                     aria-hidden="true"
                   />
-                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-telaga-300" />
                 </span>
                 <h3 className="mt-4 font-heading text-base font-bold text-kabut">
                   {tFac("f4Title")}

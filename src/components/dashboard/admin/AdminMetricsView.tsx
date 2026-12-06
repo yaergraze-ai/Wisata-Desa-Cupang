@@ -166,9 +166,9 @@ export function AdminMetricsView() {
       </div>
 
       {/* 4 KARTU METRIK UTAMA — CONNECTED SLAB */}
-      <div className="rounded-3xl border border-telaga-700/70 surface-solid-dark shadow-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-telaga-700/60 bg-gradient-to-br from-hutan/90 via-obsidian/95 to-obsidian">
+      <div className="rounded-2xl border border-kabut-300 surface-solid-dark overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-kabut-300 bg-white">
         {/* Segmen 1: Total Pendapatan */}
-        <div className="relative p-6 bg-gradient-to-br from-fajar/10 via-transparent to-transparent hover:bg-obsidian/70 transition-colors">
+        <div className="relative p-6 hover:bg-kabut/70 transition-colors">
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[11px] font-bold text-kabut/70 uppercase tracking-wider block">
@@ -178,18 +178,18 @@ export function AdminMetricsView() {
                 {formatRupiah(metrics.totalRevenue)}
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-fajar/15 border border-fajar/30 text-fajar shadow-inner">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fajar-50 border border-fajar-200 text-fajar">
               <i className="bi bi-cash-stack text-lg" aria-hidden="true" />
             </div>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-xs text-kabut/65">
-            <i className="bi bi-shield-check text-telaga-400 text-[11px]" aria-hidden="true" />
+            <i className="bi bi-shield-check text-telaga text-[11px]" aria-hidden="true" />
             <span>{t("metricRevenueDesc")}</span>
           </div>
         </div>
 
         {/* Segmen 2: Pesanan Terbayar */}
-        <div className="relative p-6 bg-gradient-to-br from-telaga-950/40 via-transparent to-transparent hover:bg-obsidian/70 transition-colors">
+        <div className="relative p-6 hover:bg-kabut/70 transition-colors">
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[11px] font-bold text-kabut/70 uppercase tracking-wider block">
@@ -199,54 +199,54 @@ export function AdminMetricsView() {
                 {metrics.paidOrdersCount.toLocaleString("id-ID")}
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-telaga-900 border border-telaga-700/60 text-telaga-300 shadow-inner">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-telaga-50 border border-telaga-200 text-telaga">
               <i className="bi bi-receipt text-lg" aria-hidden="true" />
             </div>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-xs text-kabut/65">
-            <i className="bi bi-check2-circle text-telaga-400 text-[11px]" aria-hidden="true" />
+            <i className="bi bi-check2-circle text-telaga text-[11px]" aria-hidden="true" />
             <span>{t("metricPaidOrdersDesc")}</span>
           </div>
         </div>
 
         {/* Segmen 3: Tiket Valid */}
-        <div className="relative p-6 bg-gradient-to-br from-cyan-950/30 via-transparent to-transparent hover:bg-obsidian/70 transition-colors">
+        <div className="relative p-6 hover:bg-kabut/70 transition-colors">
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[11px] font-bold text-kabut/70 uppercase tracking-wider block">
                 {t("metricValidTickets")}
               </span>
-              <p className="mt-2 text-2xl sm:text-3xl font-heading font-extrabold text-cyan-200">
+              <p className="mt-2 text-2xl sm:text-3xl font-heading font-extrabold text-sky-700">
                 {metrics.validTicketsCount.toLocaleString("id-ID")}
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-950 border border-cyan-700/50 text-cyan-300 shadow-inner">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-sky-700">
               <i className="bi bi-ticket-perforated text-lg" aria-hidden="true" />
             </div>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-xs text-kabut/65">
-            <i className="bi bi-qr-code text-cyan-400 text-[11px]" aria-hidden="true" />
+            <i className="bi bi-qr-code text-sky-700 text-[11px]" aria-hidden="true" />
             <span>{t("metricValidTicketsDesc")}</span>
           </div>
         </div>
 
         {/* Segmen 4: Pemindaian Hari Ini */}
-        <div className="relative p-6 bg-gradient-to-br from-emerald-950/30 via-transparent to-transparent hover:bg-obsidian/70 transition-colors">
+        <div className="relative p-6 hover:bg-kabut/70 transition-colors">
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[11px] font-bold text-kabut/70 uppercase tracking-wider block">
                 {t("metricScansToday")}
               </span>
-              <p className="mt-2 text-2xl sm:text-3xl font-heading font-extrabold text-emerald-300">
+              <p className="mt-2 text-2xl sm:text-3xl font-heading font-extrabold text-emerald-700">
                 {metrics.scansTodayCount.toLocaleString("id-ID")}
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-950 border border-emerald-700/50 text-emerald-300 shadow-inner">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
               <i className="bi bi-qr-code-scan text-lg" aria-hidden="true" />
             </div>
           </div>
           <div className="mt-4 flex items-center gap-1.5 text-xs text-kabut/65">
-            <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span className="inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
             <span>{t("metricScansTodayDesc")}</span>
           </div>
         </div>
@@ -255,9 +255,9 @@ export function AdminMetricsView() {
       {/* GRAFIK MULTI-PERIODE & OKUPANSI GERBANG */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Kolom Grafik Multi-Periode Interaktif */}
-        <div className="surface-solid-dark p-6 rounded-2xl border border-telaga-700/60 lg:col-span-2 space-y-5">
+        <div className="surface-solid-dark p-6 rounded-2xl border border-kabut-300 lg:col-span-2 space-y-5">
           {/* Header Grafik & Kontrol Filter */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-telaga-800/60 pb-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-kabut-300 pb-4">
             <div>
               <h2 className="font-heading text-lg font-bold text-kabut flex items-center gap-2">
                 <i className="bi bi-graph-up-arrow text-fajar" aria-hidden="true" />
@@ -267,14 +267,14 @@ export function AdminMetricsView() {
             </div>
 
             {/* Toggle Jenis Metrik: Pendapatan vs Tiket */}
-            <div className="flex items-center rounded-xl bg-obsidian p-1 border border-telaga-700/50 self-start sm:self-auto">
+            <div className="flex items-center rounded-xl bg-kabut p-1 border border-kabut-300 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setMetricType("revenue")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   metricType === "revenue"
-                    ? "bg-fajar text-obsidian shadow-sm font-bold"
-                    : "text-kabut/70 hover:text-kabut"
+                    ? "bg-fajar text-white shadow-xs font-bold"
+                    : "text-kabut/75 hover:text-kabut"
                 }`}
               >
                 <i className="bi bi-cash-stack" aria-hidden="true" />
@@ -283,10 +283,10 @@ export function AdminMetricsView() {
               <button
                 type="button"
                 onClick={() => setMetricType("tickets")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   metricType === "tickets"
-                    ? "bg-emerald-500 text-obsidian shadow-sm font-bold"
-                    : "text-kabut/70 hover:text-kabut"
+                    ? "bg-telaga text-white shadow-xs font-bold"
+                    : "text-kabut/75 hover:text-kabut"
                 }`}
               >
                 <i className="bi bi-ticket-perforated" aria-hidden="true" />
@@ -311,10 +311,10 @@ export function AdminMetricsView() {
                   key={p.key}
                   type="button"
                   onClick={() => setPeriod(p.key)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition border cursor-pointer ${
                     isActive
-                      ? "bg-telaga-700/80 border-telaga-500 text-kabut shadow"
-                      : "bg-obsidian/60 border-telaga-800 text-kabut/60 hover:text-kabut hover:border-telaga-700"
+                      ? "bg-telaga border-telaga-700 text-white shadow-xs"
+                      : "bg-white border-kabut-300 text-kabut/75 hover:text-kabut hover:border-telaga"
                   }`}
                 >
                   {p.label}
@@ -371,23 +371,23 @@ export function AdminMetricsView() {
               >
                 <defs>
                   <linearGradient id="metricRevenueGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#d97706" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#d97706" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#b45309" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#b45309" stopOpacity={0.02} />
                   </linearGradient>
                   <linearGradient id="metricTicketsGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#0f766e" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#0f766e" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#134e4a" opacity={0.3} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" opacity={0.9} />
                 <XAxis
                   dataKey="label"
-                  stroke="#94a3b8"
+                  stroke="#5a6d65"
                   fontSize={11}
                   tickMargin={8}
                 />
                 <YAxis
-                  stroke="#94a3b8"
+                  stroke="#5a6d65"
                   fontSize={11}
                   tickFormatter={(val: number) => {
                     if (metricType === "revenue") {
@@ -400,12 +400,12 @@ export function AdminMetricsView() {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#081c15",
-                    borderColor: "#115e59",
+                    backgroundColor: "#ffffff",
+                    borderColor: "#dce4df",
                     borderRadius: "0.75rem",
-                    color: "#f8fafc",
+                    color: "#111d18",
                     fontSize: "0.75rem",
-                    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+                    boxShadow: "0 10px 25px -5px rgba(17, 29, 24, 0.12)",
                   }}
                   formatter={(val: unknown) => [
                     metricType === "revenue"
@@ -420,7 +420,7 @@ export function AdminMetricsView() {
                 <Area
                   type="monotone"
                   dataKey={metricType === "revenue" ? "revenue" : "ticketsCount"}
-                  stroke={metricType === "revenue" ? "#d97706" : "#10b981"}
+                  stroke={metricType === "revenue" ? "#b45309" : "#0f766e"}
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill={

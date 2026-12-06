@@ -97,24 +97,24 @@ export async function ContactAndFooterSection({
         </div>
       </section>
 
-      {/* Footer Lanskap dengan Slot Media "footer" & Pengalih Bahasa (§6.A & §6.J) */}
-      <footer className="relative overflow-hidden border-t border-kabut/15 bg-hutan-950 pt-14 pb-28 lg:pb-14">
+      {/* Footer Lanskap Tema Cerah dengan Slot Media "footer" & Pengalih Bahasa (§6.A & §6.J) */}
+      <footer className="relative overflow-hidden border-t border-kabut-300 bg-[#eef2ef] pt-14 pb-28 lg:pb-14">
         {footerMedia ? (
           <Image
             src={footerMedia.url}
             alt={footerMedia.alt}
             fill
             sizes="100vw"
-            className="object-cover opacity-25"
+            className="object-cover opacity-[0.07]"
           />
         ) : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-hutan-950/90 to-hutan-950/80" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#eef2ef] via-[#eef2ef]/90 to-[#eef2ef]/85" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-hutan border border-telaga-700 text-fajar">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-telaga border border-telaga-700 text-white shadow-xs">
                   <i className="bi bi-compass text-lg" aria-hidden="true" />
                 </span>
                 <div>
@@ -134,20 +134,20 @@ export async function ContactAndFooterSection({
                   href={instagramUrl || "https://www.instagram.com/wisatadesacupang"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-bold text-kabut hover:text-pink-400 hover:border-pink-500/40 hover:bg-pink-500/10 transition-all"
+                  className="flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-1.5 text-xs font-bold text-kabut hover:text-rose-700 hover:border-rose-300 hover:bg-rose-50 transition-all shadow-xs"
                   title="Kunjungi Instagram Resmi Wisata Desa Cupang"
                 >
-                  <i className="bi bi-instagram text-sm text-pink-400" aria-hidden="true" />
+                  <i className="bi bi-instagram text-sm text-rose-600" aria-hidden="true" />
                   <span>Instagram</span>
                 </a>
                 <a
                   href={tiktokUrl || "https://www.tiktok.com/@desacupang_official"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-bold text-kabut hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all"
+                  className="flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-1.5 text-xs font-bold text-kabut hover:text-telaga hover:border-telaga hover:bg-telaga-50 transition-all shadow-xs"
                   title="Kunjungi TikTok Resmi Wisata Desa Cupang"
                 >
-                  <i className="bi bi-tiktok text-sm text-sky-400" aria-hidden="true" />
+                  <i className="bi bi-tiktok text-sm text-telaga" aria-hidden="true" />
                   <span>TikTok</span>
                 </a>
               </div>

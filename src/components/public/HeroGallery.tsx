@@ -207,9 +207,8 @@ export function HeroGallery({
         }),
         icon: "bi-compass-fill",
         accentBadgeClass:
-          "border-fajar/45 bg-gradient-to-br from-fajar/30 via-fajar/15 to-obsidian/80 text-fajar shadow-[0_0_18px_rgba(242,166,90,0.28)]",
-        ambientGlowClass:
-          "bg-[radial-gradient(circle_at_70%_35%,rgba(242,166,90,0.22),transparent_65%)]",
+          "border-amber-300/60 bg-slate-950/80 text-amber-300",
+        ambientGlowClass: "",
         media: mediaSlots["card-1"] ?? mediaSlots["hero"] ?? fallbackMedia,
         linkedPackage: "REGULER_BL",
       },
@@ -224,9 +223,8 @@ export function HeroGallery({
         }),
         icon: "bi-ticket-perforated-fill",
         accentBadgeClass:
-          "border-telaga-400/50 bg-gradient-to-br from-telaga/35 via-telaga-900/40 to-obsidian/80 text-kabut shadow-[0_0_18px_rgba(47,143,131,0.35)]",
-        ambientGlowClass:
-          "bg-[radial-gradient(circle_at_70%_35%,rgba(47,143,131,0.26),transparent_65%)]",
+          "border-teal-300/60 bg-slate-950/80 text-teal-200",
+        ambientGlowClass: "",
         media: mediaSlots["card-2"] ?? mediaSlots["hero"] ?? fallbackMedia,
         linkedPackage: "TIKET_PUTIH",
       },
@@ -243,9 +241,8 @@ export function HeroGallery({
         }),
         icon: "bi-camera-reels-fill",
         accentBadgeClass:
-          "border-fajar/45 bg-gradient-to-br from-amber-500/30 via-fajar/15 to-obsidian/80 text-fajar shadow-[0_0_18px_rgba(242,166,90,0.25)]",
-        ambientGlowClass:
-          "bg-[radial-gradient(circle_at_65%_40%,rgba(245,158,11,0.20),transparent_65%)]",
+          "border-amber-300/60 bg-slate-950/80 text-amber-300",
+        ambientGlowClass: "",
         media: mediaSlots["card-3"] ?? mediaSlots["hero"] ?? fallbackMedia,
       },
       {
@@ -260,9 +257,8 @@ export function HeroGallery({
         }),
         icon: "bi-geo-alt-fill",
         accentBadgeClass:
-          "border-telaga-400/50 bg-gradient-to-br from-telaga/35 via-obsidian/70 to-obsidian/90 text-telaga-200 shadow-[0_0_18px_rgba(47,143,131,0.3)]",
-        ambientGlowClass:
-          "bg-[radial-gradient(circle_at_72%_32%,rgba(47,143,131,0.24),transparent_65%)]",
+          "border-teal-300/60 bg-slate-950/80 text-teal-200",
+        ambientGlowClass: "",
         media: mediaSlots["card-4"] ?? mediaSlots["hero"] ?? fallbackMedia,
       },
       {
@@ -277,9 +273,8 @@ export function HeroGallery({
         }),
         icon: "bi-brightness-high-fill",
         accentBadgeClass:
-          "border-fajar/55 bg-gradient-to-br from-fajar/35 via-amber-500/20 to-obsidian/80 text-fajar shadow-[0_0_22px_rgba(242,166,90,0.35)]",
-        ambientGlowClass:
-          "bg-[radial-gradient(circle_at_68%_30%,rgba(242,166,90,0.26),transparent_65%)]",
+          "border-amber-300/60 bg-slate-950/80 text-amber-300",
+        ambientGlowClass: "",
         media: mediaSlots["card-5"] ?? mediaSlots["hero"] ?? fallbackMedia,
         linkedPackage: "TIKET_PUTIH",
       },
@@ -471,10 +466,10 @@ export function HeroGallery({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 bg-gradient-to-br from-hutan-900 via-obsidian to-telaga-950 transition-opacity duration-700",
+            "absolute inset-0 bg-gradient-to-br from-kabut-200 via-kabut-100 to-telaga-50 transition-opacity duration-700",
             isActiveBgLoaded
               ? "opacity-0"
-              : "opacity-100 skeleton-shimmer shadow-[inset_0_0_120px_rgba(0,0,0,0.9)]"
+              : "opacity-100 skeleton-shimmer"
           )}
         />
 
@@ -488,7 +483,7 @@ export function HeroGallery({
               className={cn(
                 "absolute inset-0 transition-all duration-700 ease-out will-change-[opacity,transform]",
                 isCurrent
-                  ? "opacity-80 sm:opacity-85 scale-100 z-10"
+                  ? "opacity-45 sm:opacity-55 scale-100 z-10"
                   : "opacity-0 scale-105 z-0"
               )}
             >
@@ -518,9 +513,9 @@ export function HeroGallery({
           );
         })}
 
-        {/* Scrim Gradien Berlapis untuk Kontras Teks WCAG AA & Visibilitas Latar di Mobile */}
-        <div className="absolute inset-0 z-20 bg-obsidian/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-obsidian/95 lg:via-obsidian/80 lg:to-obsidian/45" />
-        <div className="absolute inset-0 z-20 bg-gradient-to-b from-obsidian/80 via-obsidian/30 to-obsidian lg:bg-gradient-to-t lg:from-obsidian lg:via-obsidian/35 lg:to-obsidian/65" />
+        {/* Scrim Gradien Berlapis Tema Siang Terang agar Foto Terlihat Cerah & Teks Kontras AA */}
+        <div className="absolute inset-0 z-20 bg-[#F8F9F7]/72 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F8F9F7]/96 lg:via-[#F8F9F7]/85 lg:to-[#F8F9F7]/30" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-b from-[#F8F9F7]/65 via-[#F8F9F7]/20 to-[#F8F9F7] lg:bg-gradient-to-t lg:from-[#F8F9F7] lg:via-[#F8F9F7]/25 lg:to-[#F8F9F7]/55" />
       </div>
 
       {/* Pengumuman ARIA Live saat kartu berganti */}
@@ -537,8 +532,8 @@ export function HeroGallery({
           {/* BLOK 1 (Mobile: Pertama di Atas, Desktop: Kiri Baris 1) — Nama Wisata & Identitas Kawasan */}
           <div className="order-1 lg:order-1 lg:col-span-7 space-y-2.5 sm:space-y-3 text-center lg:text-left">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-fajar/40 bg-obsidian/85 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-fajar shadow-[0_4px_20px_rgba(242,166,90,0.18)] backdrop-blur-md">
-                <span className="inline-flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-full bg-fajar/20 text-fajar">
+              <div className="inline-flex items-center gap-2 rounded-full border border-fajar-200 bg-fajar-50 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-fajar shadow-xs">
+                <span className="inline-flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-full bg-fajar/15 text-fajar">
                   <i
                     className="bi bi-geo-alt-fill text-[10px] sm:text-xs"
                     aria-hidden="true"
@@ -548,9 +543,9 @@ export function HeroGallery({
               </div>
 
               {/* Indikator Spot Aktif Sesuai Nama Kartu (Desktop) */}
-              <div className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5 text-xs font-bold text-kabut backdrop-blur-md shadow-sm transition-all duration-300">
+              <div className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-kabut-300 bg-white px-3 py-1.5 text-xs font-bold text-kabut shadow-xs transition-all duration-300">
                 <i
-                  className={cn("bi text-fajar", activeCard.icon)}
+                  className={cn("bi text-telaga", activeCard.icon)}
                   aria-hidden="true"
                 />
                 <span>{activeCard.shortLabel}</span>
@@ -558,7 +553,7 @@ export function HeroGallery({
             </div>
 
             <div className="space-y-1.5 sm:space-y-2.5">
-              <p className="font-heading text-[11px] sm:text-sm font-extrabold tracking-[0.28em] text-telaga-400 uppercase">
+              <p className="font-heading text-[11px] sm:text-sm font-extrabold tracking-[0.28em] text-telaga uppercase">
                 {tHero("displayTitle")}
               </p>
               <h1 className="font-heading text-2xl font-extrabold tracking-tight text-kabut sm:text-4xl lg:text-[3.35rem] leading-[1.15] lg:leading-[1.08]">
@@ -608,6 +603,7 @@ export function HeroGallery({
                 return (
                   <article
                     key={card.id}
+                    data-keep-dark="true"
                     onClick={() => {
                       if (gestureRef.current.swallowedClick) {
                         gestureRef.current.swallowedClick = false;
@@ -624,20 +620,20 @@ export function HeroGallery({
                         : "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms cubic-bezier(0.22, 1, 0.36, 1)",
                     }}
                     className={cn(
-                      "group absolute w-[236px] sm:w-[310px] h-[298px] sm:h-[395px] rounded-[24px] overflow-hidden cursor-pointer border will-change-[transform,opacity]",
+                      "group absolute w-[236px] sm:w-[310px] h-[298px] sm:h-[395px] rounded-[20px] overflow-hidden cursor-pointer border-2 will-change-[transform,opacity] bg-slate-900",
                       isCurrent
-                        ? "border-fajar/85 shadow-[0_26px_64px_rgba(0,0,0,0.82)] ring-2 ring-fajar/35"
-                        : "border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.6)] hover:border-white/40"
+                        ? "border-telaga-600 shadow-[0_22px_48px_-12px_rgba(17,29,24,0.35)] ring-2 ring-white/80"
+                        : "border-white/75 shadow-[0_14px_30px_-10px_rgba(17,29,24,0.22)] hover:border-white"
                     )}
                   >
-                    {/* Shadow Skeleton Saat Gambar Kartu Sedang Dimuat */}
+                    {/* Skeleton Saat Gambar Kartu Sedang Dimuat */}
                     <div
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-0 bg-gradient-to-br from-hutan-800 via-obsidian to-telaga-950 transition-opacity duration-500",
+                        "absolute inset-0 bg-gradient-to-br from-slate-200 via-slate-100 to-teal-50 transition-opacity duration-500",
                         isCardLoaded
                           ? "opacity-0 pointer-events-none"
-                          : "opacity-100 skeleton-shimmer shadow-[inset_0_0_50px_rgba(0,0,0,0.85)]"
+                          : "opacity-100 skeleton-shimmer"
                       )}
                     />
 
@@ -655,9 +651,9 @@ export function HeroGallery({
                       }
                       className="object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-obsidian/15 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/88 via-slate-950/32 to-slate-950/10 pointer-events-none" />
 
-                    {/* Baris Atas Kartu: Ikon Berkilau + Nama Spot Jelas */}
+                    {/* Baris Atas Kartu: Ikon + Nama Spot Jelas */}
                     <div className="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2 pointer-events-none">
                       <span
                         className={cn(
@@ -671,21 +667,21 @@ export function HeroGallery({
                         />
                       </span>
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/20 px-2.5 py-1 sm:px-3 text-[11px] font-extrabold text-kabut shadow-md">
-                        <span className="h-1.5 w-1.5 rounded-full bg-fajar" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/25 px-2.5 py-1 sm:px-3 text-[11px] font-extrabold text-white shadow-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                         <span>{card.shortLabel}</span>
                       </span>
                     </div>
 
                     {/* Konten Bawah Kartu */}
                     <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 space-y-1.5 sm:space-y-2 pointer-events-none">
-                      <span className="inline-block rounded-md bg-obsidian/80 border border-white/15 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-fajar uppercase">
+                      <span className="inline-block rounded-md bg-slate-950/75 border border-white/20 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-amber-300 uppercase">
                         {card.badge}
                       </span>
-                      <h2 className="font-heading text-sm sm:text-lg font-extrabold text-kabut leading-snug drop-shadow-sm">
+                      <h2 className="font-heading text-sm sm:text-lg font-extrabold text-white leading-snug drop-shadow-sm">
                         {card.title}
                       </h2>
-                      <p className="text-[11px] sm:text-xs font-semibold text-kabut/90">
+                      <p className="text-[11px] sm:text-xs font-semibold text-white/90">
                         {card.meta}
                       </p>
                     </div>
@@ -712,15 +708,15 @@ export function HeroGallery({
                     className={cn(
                       "group inline-flex min-h-[38px] items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1.5 sm:px-3.5 text-xs font-bold transition-all duration-300 cursor-pointer",
                       isCurrent
-                        ? "border-fajar bg-fajar text-obsidian shadow-[0_6px_18px_rgba(242,166,90,0.3)] scale-105"
-                        : "border-white/15 bg-obsidian/85 text-kabut/85 hover:border-fajar/45 hover:text-kabut backdrop-blur-md"
+                        ? "border-fajar bg-fajar text-white shadow-sm scale-105"
+                        : "border-kabut-300 bg-white text-kabut hover:border-telaga hover:text-telaga shadow-xs"
                     )}
                   >
                     <i
                       className={cn(
                         "bi text-xs transition-transform duration-300 group-hover:scale-110",
                         card.icon,
-                        isCurrent ? "text-obsidian" : "text-fajar"
+                        isCurrent ? "text-white" : "text-fajar"
                       )}
                       aria-hidden="true"
                     />
@@ -731,12 +727,12 @@ export function HeroGallery({
             </div>
           </div>
 
-          {/* BLOK 3 (Mobile: Tepat Setelah Card Foto -> Tiket!, Desktop: Kiri Baris 3) — Panel Kaca Pemilihan Paket Tiket Resmi */}
+          {/* BLOK 3 (Mobile: Tepat Setelah Card Foto -> Tiket!, Desktop: Kiri Baris 3) — Panel Pemilihan Paket Tiket Resmi */}
           <div className="order-3 lg:order-4 lg:col-span-7">
-            <div className="surface-glass p-4 sm:p-5 space-y-4 max-w-2xl mx-auto lg:mx-0 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+            <div className="surface-solid-dark p-4 sm:p-5 space-y-4 max-w-2xl mx-auto lg:mx-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-kabut-300 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-fajar/20 border border-fajar/40 text-fajar shadow-sm">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar">
                     <i
                       className="bi bi-shield-fill-check text-sm"
                       aria-hidden="true"
@@ -769,20 +765,20 @@ export function HeroGallery({
                     className={cn(
                       "group text-left rounded-2xl p-3.5 transition-all border min-h-[112px] flex flex-col justify-between cursor-pointer",
                       selectedPackage === "REGULER_BL"
-                        ? "bg-hutan/95 border-fajar ring-2 ring-fajar/50 shadow-lg shadow-black/40"
-                        : "bg-obsidian/75 border-white/15 hover:border-white/35"
+                        ? "bg-fajar-50 border-fajar ring-2 ring-fajar/20 shadow-sm"
+                        : "bg-white border-kabut-300 hover:border-fajar-500"
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-telaga/20 border border-telaga-400/35 text-telaga-200 transition-transform group-hover:scale-105">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-telaga-50 border border-telaga-200 text-telaga transition-transform group-hover:scale-105">
                           <i
                             className="bi bi-compass-fill text-xs"
                             aria-hidden="true"
                           />
                         </span>
                         <div>
-                          <span className="inline-block text-[11px] font-bold tracking-wider uppercase text-telaga-400">
+                          <span className="inline-block text-[11px] font-bold tracking-wider uppercase text-telaga">
                             {tHome("regularTicketTag")}
                           </span>
                           <p className="font-heading text-sm font-bold text-kabut mt-0.5">
@@ -791,17 +787,17 @@ export function HeroGallery({
                         </div>
                       </div>
                       {selectedPackage === "REGULER_BL" && (
-                        <span className="rounded-md bg-fajar px-2 py-0.5 text-[11px] font-extrabold text-obsidian shrink-0">
+                        <span className="rounded-md bg-fajar px-2 py-0.5 text-[11px] font-extrabold text-white shrink-0">
                           {tHero("panelSelected")}
                         </span>
                       )}
                     </div>
 
-                    <div className="mt-3 flex items-baseline justify-between gap-2 pt-2 border-t border-white/10">
+                    <div className="mt-3 flex items-baseline justify-between gap-2 pt-2 border-t border-kabut-300">
                       <span className="font-heading text-lg font-extrabold text-fajar">
                         {formatRupiah(prodReguler.totalPrice, locale)}
                       </span>
-                      <span className="text-[11px] font-semibold text-kabut/85">
+                      <span className="text-[11px] font-semibold text-kabut/80">
                         {tHero("quotaRemaining", {
                           remaining: batuLawang?.remainingToday ?? 0,
                           capacity: batuLawang?.capacityToday ?? 0,
@@ -824,8 +820,8 @@ export function HeroGallery({
                     className={cn(
                       "group text-left rounded-2xl p-3.5 transition-all border min-h-[112px] flex flex-col justify-between cursor-pointer",
                       selectedPackage === "TIKET_PUTIH"
-                        ? "bg-kabut text-obsidian border-fajar ring-2 ring-fajar shadow-lg shadow-black/40"
-                        : "bg-obsidian/75 text-kabut border-white/15 hover:border-white/35"
+                        ? "bg-telaga-50 text-kabut border-telaga ring-2 ring-telaga/20 shadow-sm"
+                        : "bg-white text-kabut border-kabut-300 hover:border-telaga"
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -834,8 +830,8 @@ export function HeroGallery({
                           className={cn(
                             "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-transform group-hover:scale-105",
                             selectedPackage === "TIKET_PUTIH"
-                              ? "bg-hutan text-fajar border-hutan"
-                              : "bg-fajar/15 text-fajar border-fajar/35"
+                              ? "bg-telaga text-white border-telaga"
+                              : "bg-fajar-50 text-fajar border-fajar-200"
                           )}
                         >
                           <i
@@ -844,61 +840,26 @@ export function HeroGallery({
                           />
                         </span>
                         <div>
-                          <span
-                            className={cn(
-                              "inline-block text-[11px] font-extrabold tracking-wider uppercase",
-                              selectedPackage === "TIKET_PUTIH"
-                                ? "text-telaga-800"
-                                : "text-fajar"
-                            )}
-                          >
+                          <span className="inline-block text-[11px] font-extrabold tracking-wider uppercase text-telaga">
                             {tHome("whiteTicketTag")}
                           </span>
-                          <p
-                            className={cn(
-                              "font-heading text-sm font-extrabold mt-0.5",
-                              selectedPackage === "TIKET_PUTIH"
-                                ? "text-obsidian"
-                                : "text-kabut"
-                            )}
-                          >
+                          <p className="font-heading text-sm font-extrabold mt-0.5 text-kabut">
                             {prodPutih.name}
                           </p>
                         </div>
                       </div>
                       {selectedPackage === "TIKET_PUTIH" && (
-                        <span className="rounded-md bg-hutan px-2 py-0.5 text-[11px] font-extrabold text-fajar shrink-0">
+                        <span className="rounded-md bg-telaga px-2 py-0.5 text-[11px] font-extrabold text-white shrink-0">
                           {tHero("panelSelected")}
                         </span>
                       )}
                     </div>
 
-                    <div
-                      className={cn(
-                        "mt-3 flex items-baseline justify-between gap-2 pt-2 border-t",
-                        selectedPackage === "TIKET_PUTIH"
-                          ? "border-obsidian/15"
-                          : "border-white/10"
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "font-heading text-lg font-extrabold",
-                          selectedPackage === "TIKET_PUTIH"
-                            ? "text-hutan"
-                            : "text-fajar"
-                        )}
-                      >
+                    <div className="mt-3 flex items-baseline justify-between gap-2 pt-2 border-t border-kabut-300">
+                      <span className="font-heading text-lg font-extrabold text-telaga-700">
                         {formatRupiah(prodPutih.totalPrice, locale)}
                       </span>
-                      <span
-                        className={cn(
-                          "text-[11px] font-bold",
-                          selectedPackage === "TIKET_PUTIH"
-                            ? "text-batu-800"
-                            : "text-kabut/85"
-                        )}
-                      >
+                      <span className="text-[11px] font-bold text-kabut/80">
                         {tHero("quotaRemaining", {
                           remaining: Math.min(
                             batuLawang?.remainingToday ?? 0,
@@ -914,7 +875,7 @@ export function HeroGallery({
 
               {selectedProductSummary && (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <p className="text-xs text-kabut/90 text-center sm:text-left">
+                  <p className="text-xs text-kabut/85 text-center sm:text-left">
                     {tHero("basePlusParking", {
                       base: formatRupiah(
                         selectedProductSummary.basePrice,
@@ -931,7 +892,7 @@ export function HeroGallery({
                     onClick={() =>
                       scrollToCalculatorWithPackage(selectedPackage)
                     }
-                    className="btn-ui btn-fajar w-full sm:w-auto justify-center text-xs px-4 py-3 sm:py-2.5 min-h-[44px] shadow-[0_10px_24px_rgba(242,166,90,0.25)]"
+                    className="btn-ui btn-fajar w-full sm:w-auto justify-center text-xs px-4 py-3 sm:py-2.5 min-h-[44px]"
                   >
                     <i
                       className="bi bi-ticket-perforated-fill"
@@ -950,14 +911,14 @@ export function HeroGallery({
 
           {/* BLOK 4 (Khusus Desktop: Kiri Baris 2) — Deskripsi, Statistik Fakta & Navigasi Cepat */}
           <div className="hidden lg:block lg:order-3 lg:col-span-7 space-y-4">
-            <p className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-base leading-relaxed text-kabut/90">
+            <p className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-base leading-relaxed text-kabut/85">
               {tHero("subheadline")}
             </p>
 
             {/* Pita Statistik Fakta Destinasi */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-kabut">
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-obsidian/85 border border-kabut/20 px-3 py-2 shadow-md shadow-black/40 transition-all hover:border-fajar/45">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar/15 border border-fajar/30 text-fajar transition-transform group-hover:scale-110">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-fajar">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-clock-history text-xs"
                     aria-hidden="true"
@@ -968,8 +929,8 @@ export function HeroGallery({
                   {batuLawang?.closeTime ?? "17:00"} WIB
                 </span>
               </span>
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-obsidian/85 border border-kabut/20 px-3 py-2 shadow-md shadow-black/40 transition-all hover:border-telaga-400/50">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-telaga/20 border border-telaga-400/35 text-telaga-200 transition-transform group-hover:scale-110">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-telaga">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-telaga-50 border border-telaga-200 text-telaga transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-signpost-split-fill text-xs"
                     aria-hidden="true"
@@ -982,8 +943,8 @@ export function HeroGallery({
                   })}
                 </span>
               </span>
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-obsidian/85 border border-kabut/20 px-3 py-2 shadow-md shadow-black/40 transition-all hover:border-fajar/45">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar/15 border border-fajar/30 text-fajar transition-transform group-hover:scale-110">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-fajar">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-brightness-high-fill text-xs"
                     aria-hidden="true"
@@ -1001,9 +962,9 @@ export function HeroGallery({
               <button
                 type="button"
                 onClick={() => scrollToCalculatorWithPackage(selectedPackage)}
-                className="group btn-ui btn-fajar w-full sm:w-auto justify-center text-sm sm:text-base px-6 py-3.5 shadow-[0_10px_28px_rgba(242,166,90,0.28)]"
+                className="group btn-ui btn-fajar w-full sm:w-auto justify-center text-sm sm:text-base px-6 py-3.5"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-obsidian/20 text-obsidian transition-transform group-hover:rotate-6 group-hover:scale-110">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white/20 text-white transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-ticket-perforated-fill"
                     aria-hidden="true"
@@ -1016,7 +977,7 @@ export function HeroGallery({
                 href="/jalur"
                 className="group btn-ui btn-glass w-full sm:w-auto justify-center text-sm sm:text-base px-5 py-3.5"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-fajar/20 border border-fajar/35 text-fajar transition-transform group-hover:rotate-12 group-hover:scale-110">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-telaga-50 border border-telaga-200 text-telaga transition-transform group-hover:scale-105">
                   <i className="bi bi-compass-fill" aria-hidden="true" />
                 </span>
                 <span>{tHero("ctaMap")}</span>

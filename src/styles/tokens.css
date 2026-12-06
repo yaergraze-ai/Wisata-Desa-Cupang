@@ -3,93 +3,93 @@
 
 @theme {
   /* ========================================================================
-   * SKALA TOKEN WARNA 50–950 — WISATA CIREBON (AGENTS.md §4)
-   * Kontras telah diverifikasi matematis sesuai standar WCAG 2.1 AA (≥4.5:1)
+   * SKALA TOKEN WARNA 50–950 — WISATA CIREBON (TEMA CERAH ALAMI & WCAG AA)
+   * Kontras terverifikasi matematis >= 4.5:1 di atas latar terang #F8F9F7 & #FFFFFF
    * ======================================================================== */
 
-  /* OBSIDIAN — Kanvas gelap utama (Midnight Pure Space #05070E) */
-  --color-obsidian: #05070e;
-  --color-obsidian-50: #f0f3fa;
-  --color-obsidian-100: #dce3f3;
-  --color-obsidian-200: #bac8e7;
-  --color-obsidian-300: #8aa3d6;
-  --color-obsidian-400: #5d7bc2;
-  --color-obsidian-500: #3c59a6;
-  --color-obsidian-600: #294186;
-  --color-obsidian-700: #1d2e63;
-  --color-obsidian-800: #121d40;
-  --color-obsidian-900: #0a1024;
-  --color-obsidian-950: #05070e;
+  /* OBSIDIAN — Tinta utama & pine-charcoal (#111D18) */
+  --color-obsidian: #111d18;
+  --color-obsidian-50: #f2f5f3;
+  --color-obsidian-100: #dfe7e3;
+  --color-obsidian-200: #c0cfc8;
+  --color-obsidian-300: #99afa5;
+  --color-obsidian-400: #6e8a7e;
+  --color-obsidian-500: #4f6c60;
+  --color-obsidian-600: #3d564c;
+  --color-obsidian-700: #31453d;
+  --color-obsidian-800: #24352e;
+  --color-obsidian-900: #192621;
+  --color-obsidian-950: #111d18;
 
-  /* HUTAN — Permukaan solid gelap (Midnight Slate Navy #0D1527) */
-  --color-hutan: #0d1527;
-  --color-hutan-50: #f1f5fd;
-  --color-hutan-100: #dee7fb;
-  --color-hutan-200: #bfd2f8;
-  --color-hutan-300: #93b3f3;
-  --color-hutan-400: #628eeb;
-  --color-hutan-500: #3b6be0;
-  --color-hutan-600: #254fc9;
-  --color-hutan-700: #1d3ea5;
-  --color-hutan-800: #183384;
-  --color-hutan-900: #132766;
-  --color-hutan-950: #0d1527;
+  /* HUTAN — Hijau rimba pegunungan (#14332A) */
+  --color-hutan: #14332a;
+  --color-hutan-50: #eff7f4;
+  --color-hutan-100: #d8ece4;
+  --color-hutan-200: #b2d8ca;
+  --color-hutan-300: #82bda9;
+  --color-hutan-400: #519d85;
+  --color-hutan-500: #337f69;
+  --color-hutan-600: #256553;
+  --color-hutan-700: #1e5143;
+  --color-hutan-800: #194236;
+  --color-hutan-900: #14332a;
+  --color-hutan-950: #0c211b;
 
-  /* KABUT — Teks di atas gelap & permukaan solid terang (#F1F5F9) */
-  --color-kabut: #f1f5f9;
-  --color-kabut-50: #f8fafc;
-  --color-kabut-100: #f1f5f9;
-  --color-kabut-200: #e2e8f0;
-  --color-kabut-300: #cbd5e1;
-  --color-kabut-400: #94a3b8;
-  --color-kabut-500: #64748b;
-  --color-kabut-600: #475569;
-  --color-kabut-700: #334155;
-  --color-kabut-800: #1e293b;
-  --color-kabut-900: #0f172a;
-  --color-kabut-950: #080c17;
+  /* KABUT — Kanvas mineral cerah utama & kabut pagi (#F8F9F7) */
+  --color-kabut: #f8f9f7;
+  --color-kabut-50: #ffffff;
+  --color-kabut-100: #f8f9f7;
+  --color-kabut-200: #eff2ef;
+  --color-kabut-300: #dce4df;
+  --color-kabut-400: #b9c5be;
+  --color-kabut-500: #8d9e95;
+  --color-kabut-600: #5a6d65;
+  --color-kabut-700: #3f524a;
+  --color-kabut-800: #24332d;
+  --color-kabut-900: #111d18;
+  --color-kabut-950: #09110e;
 
-  /* TELAGA — Aksen Sapphire Blue & Cyan (#2563EB & #38BDF8) */
-  --color-telaga: #2563eb;
-  --color-telaga-50: #eff6ff;
-  --color-telaga-100: #dbeafe;
-  --color-telaga-200: #bfdbfe;
-  --color-telaga-300: #93c5fd;
-  --color-telaga-400: #60a5fa;
-  --color-telaga-500: #3b82f6;
-  --color-telaga-600: #2563eb;
-  --color-telaga-700: #1d4ed8;
-  --color-telaga-800: #1e40af;
-  --color-telaga-900: #1e3a8a;
-  --color-telaga-950: #172554;
+  /* TELAGA — Aksen utama hijau teal alam (#0F766E; kontras 5.47:1 atas putih & putih atas telaga) */
+  --color-telaga: #0f766e;
+  --color-telaga-50: #f0fdfa;
+  --color-telaga-100: #ccfbf1;
+  --color-telaga-200: #99f6e4;
+  --color-telaga-300: #5eead4;
+  --color-telaga-400: #2dd4bf;
+  --color-telaga-500: #14b8a6;
+  --color-telaga-600: #0f766e;
+  --color-telaga-700: #115e59;
+  --color-telaga-800: #134e4a;
+  --color-telaga-900: #0d3b38;
+  --color-telaga-950: #062523;
 
-  /* FAJAR — Aksen hangat, CTA utama, & rating (#F2A65A pada 400 / DEFAULT = 7.54:1 thd hutan) */
-  --color-fajar: #f2a65a;
-  --color-fajar-50: #fef7ee;
-  --color-fajar-100: #fdedd7;
-  --color-fajar-200: #fad7ae;
-  --color-fajar-300: #f6bc7d;
-  --color-fajar-400: #f2a65a;
-  --color-fajar-500: #eb8b34;
-  --color-fajar-600: #dc7122;
-  --color-fajar-700: #b6561e;
-  --color-fajar-800: #91441f;
-  --color-fajar-900: #75391c;
-  --color-fajar-950: #3f1b0c;
+  /* FAJAR — Aksen hangat matahari & CTA (#B45309; kontras 5.02:1 atas putih & putih atas fajar) */
+  --color-fajar: #b45309;
+  --color-fajar-50: #fffbeb;
+  --color-fajar-100: #fef3c7;
+  --color-fajar-200: #fde68a;
+  --color-fajar-300: #fcd34d;
+  --color-fajar-400: #f59e0b;
+  --color-fajar-500: #d97706;
+  --color-fajar-600: #b45309;
+  --color-fajar-700: #92400e;
+  --color-fajar-800: #78350f;
+  --color-fajar-900: #451a03;
+  --color-fajar-950: #290e01;
 
-  /* BATU — Garis halus, ikon dekoratif, & teks sekunder di atas latar terang (#5B6B66 pada 500) */
-  --color-batu: #5b6b66;
-  --color-batu-50: #f3f6f5;
-  --color-batu-100: #e2e8e6;
-  --color-batu-200: #c7d2ce;
-  --color-batu-300: #a3b3ae;
-  --color-batu-400: #7d918b;
-  --color-batu-500: #5b6b66;
-  --color-batu-600: #4c5a56;
-  --color-batu-700: #3f4e49;
-  --color-batu-800: #34403c;
-  --color-batu-900: #2d3633;
-  --color-batu-950: #181e1c;
+  /* BATU — Garis halus, ikon dekoratif, & teks sekunder batu andesit (#5A6D65) */
+  --color-batu: #5a6d65;
+  --color-batu-50: #f4f7f5;
+  --color-batu-100: #e4ebe7;
+  --color-batu-200: #cad6cf;
+  --color-batu-300: #a5b8ae;
+  --color-batu-400: #7d9489;
+  --color-batu-500: #5a6d65;
+  --color-batu-600: #495952;
+  --color-batu-700: #3d4a44;
+  --color-batu-800: #313c37;
+  --color-batu-900: #27302c;
+  --color-batu-950: #151b18;
 
   /* TIPOGRAFI (dihubungkan ke variabel next/font pada <html>) */
   --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
@@ -111,14 +111,14 @@
   --text-scale-40--line-height: 1.12;
 
   /* RADIUS SUDUT */
-  --radius-panel: 1.25rem;
-  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-control: 0.625rem;
 }
 
 @layer base {
   html {
-    background-color: var(--color-obsidian);
-    color: var(--color-kabut);
+    background-color: #f8f9f7;
+    color: #111d18;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
@@ -141,8 +141,8 @@
   }
 
   body {
-    background-color: var(--color-obsidian);
-    color: var(--color-kabut);
+    background-color: #f8f9f7;
+    color: #111d18;
     overflow-x: clip;
     min-height: 100dvh;
   }
@@ -158,15 +158,13 @@
 
   /* Indikator fokus jelas & aksesibel (AGENTS.md §6) */
   :focus-visible {
-    outline: 3px solid var(--color-fajar);
+    outline: 2px solid #0f766e;
     outline-offset: 2px;
   }
 }
 
 /* ==========================================================================
- * TIPOGRAFI DASHBOARD — PLUS JAKARTA SANS ULTRA-CLEAN & ELEGAN
- * Menghilangkan tampilan kaku Bricolage pada dashboard dan menyelaraskan
- * seluruh label, heading, dan metriks dengan Plus Jakarta Sans.
+ * TIPOGRAFI DASHBOARD — PLUS JAKARTA SANS BERSIH & MUDAH DIBACA
  * ========================================================================== */
 .dashboard-font,
 .dashboard-font h1,
@@ -180,32 +178,31 @@
   letter-spacing: -0.012em;
 }
 
-/* Tipografi Khusus Unbounded (Modern, Ekspresif, Berkarakter Kuat) */
 .font-unbounded {
   font-family: var(--font-unbounded), "Unbounded Variable", "Unbounded", system-ui, sans-serif !important;
 }
 
-/* Animasi Menyala-Mati Pelan (Slow Pulse Warning) untuk Indikator 2FA Belum Aktif (100% GPU Composited) */
+/* Indikator Peringatan 2FA Belum Aktif (halus, non-invasif) */
 @keyframes pulse-slow-warning {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(0.97);
+    opacity: 0.55;
+    transform: scale(0.96);
   }
 }
 
 .animate-pulse-warning {
   animation: pulse-slow-warning 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   will-change: transform, opacity;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 6px rgba(180, 83, 9, 0.3);
 }
 
-/* Motif Khas: Tekstur Garis Kontur Topografi Pegunungan (Opasitas ~5%) */
+/* Motif Khas: Tekstur Garis Kontur Topografi Pegunungan Halus untuk Tema Terang */
 .bg-topo-contour {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none'%3E%3Cpath d='M-20 70C45 35 110 95 180 65C250 35 310 85 380 55' stroke='%23E8F1EC' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Cpath d='M-20 140C60 105 125 165 195 130C265 95 315 155 380 125' stroke='%23E8F1EC' stroke-opacity='0.045' stroke-width='1.2'/%3E%3Cpath d='M-20 215C50 180 140 240 210 200C280 160 320 225 380 195' stroke='%232F8F83' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Cpath d='M-20 290C75 255 150 315 225 275C300 235 330 295 380 265' stroke='%23E8F1EC' stroke-opacity='0.045' stroke-width='1.2'/%3E%3Cellipse cx='185' cy='180' rx='92' ry='44' transform='rotate(-11 185 180)' stroke='%23E8F1EC' stroke-opacity='0.04' stroke-width='1'/%3E%3Cellipse cx='185' cy='180' rx='52' ry='23' transform='rotate(-11 185 180)' stroke='%23F2A65A' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none'%3E%3Cpath d='M-20 70C45 35 110 95 180 65C250 35 310 85 380 55' stroke='%235A6D65' stroke-opacity='0.045' stroke-width='1.1'/%3E%3Cpath d='M-20 140C60 105 125 165 195 130C265 95 315 155 380 125' stroke='%235A6D65' stroke-opacity='0.035' stroke-width='1.1'/%3E%3Cpath d='M-20 215C50 180 140 240 210 200C280 160 320 225 380 195' stroke='%230F766E' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Cpath d='M-20 290C75 255 150 315 225 275C300 235 330 295 380 265' stroke='%235A6D65' stroke-opacity='0.035' stroke-width='1.1'/%3E%3Cellipse cx='185' cy='180' rx='92' ry='44' transform='rotate(-11 185 180)' stroke='%230F766E' stroke-opacity='0.04' stroke-width='1'/%3E%3Cellipse cx='185' cy='180' rx='52' ry='23' transform='rotate(-11 185 180)' stroke='%23B45309' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 360px 360px;
 }
 
@@ -218,7 +215,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-kabut);
+  color: #111d18;
 }
 
 /* Geometri Awal 3D Coverflow Hero (SSR Tanpa Pergeseran Hidrasi, Ponsel Hanya 3 Kartu §7.1) */
@@ -239,7 +236,6 @@
   }
 }
 
-/* Seksi Bawah Lipatan (Tanpa content-visibility:auto agar position:fixed & ScrollTrigger tetap akurat) */
 .section-cv-auto {
   position: relative;
 }
@@ -259,220 +255,151 @@
 }
 
 /* ==========================================================================
- * SISTEM TOMBOL KINETIK DASHBOARD & PUBLIK (REBUILT ULTRA-TACTILE 3D)
- * Interaksi pegas cubic-bezier(0.22, 1, 0.36, 1), kilau diagonal GPU-only,
- * bevel atas-bawah presisi, dan umpan balik sentuh responsif di mobile/desktop.
+ * SISTEM TOMBOL STANDAR PROFESIONAL (Bersih, Rapi, Bebas Kilau Neon AI)
  * ========================================================================== */
 @layer components {
-.btn-ui {
-  min-height: 44px;
-  padding: 0.65rem 1.25rem;
-  border-radius: 14px;
-  font-family: var(--font-sans);
-  font-size: var(--text-scale-14);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  text-align: center;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.2s ease;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  -webkit-tap-highlight-color: transparent;
-}
+  .btn-ui {
+    min-height: 44px;
+    padding: 0.625rem 1.15rem;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: var(--text-scale-14);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s ease,
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-/* Kilau Cahaya Diagonal (GPU Transform + Opacity) */
-.btn-ui::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 80%
-  );
-  transform: translate3d(-130%, 0, 0);
-  opacity: 0;
-  transition:
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease;
-  pointer-events: none;
-}
+  .btn-ui > i.bi {
+    transition: transform 0.18s ease;
+  }
 
-.btn-ui:not(:disabled):hover::before {
-  transform: translate3d(130%, 0, 0);
-  opacity: 1;
-}
+  .btn-ui:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
 
-.btn-ui > i.bi {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
+  .btn-ui:not(:disabled):active {
+    transform: translate3d(0, 1px, 0) scale(0.985) !important;
+    transition-duration: 0.08s;
+  }
 
-.btn-ui:not(:disabled):hover > i.bi {
-  transform: scale(1.12) translate3d(0, -0.5px, 0);
-}
+  /* Varian Telaga — Tombol Utama Hijau Alam */
+  .btn-telaga {
+    background-color: #0f766e;
+    color: #ffffff;
+    border: 1px solid #0d635c;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(17, 29, 24, 0.08);
+  }
 
-.btn-ui:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
+  .btn-telaga:not(:disabled):hover {
+    background-color: #115e59;
+    border-color: #134e4a;
+    color: #ffffff;
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+  }
 
-.btn-ui:not(:disabled):active {
-  transform: translate3d(0, 1.5px, 0) scale(0.975) !important;
-  transition-duration: 0.1s;
-}
+  /* Varian Fajar — CTA Hangat Terang (Kontras 5.02:1 dengan teks putih) */
+  .btn-fajar {
+    background-color: #b45309;
+    color: #ffffff;
+    border: 1px solid #9a4407;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(17, 29, 24, 0.08);
+  }
 
-/* Varian Telaga — Emerald Gunung (Gradient segar, specular rim, teal neon glow) */
-.btn-telaga {
-  background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
-  color: #ffffff;
-  border: 1px solid rgba(167, 243, 208, 0.4);
-  font-weight: 700;
-  box-shadow:
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 1px 0 rgba(0, 0, 0, 0.25),
-    0 6px 18px -3px rgba(16, 185, 129, 0.4),
-    0 2px 6px rgba(0, 0, 0, 0.35);
-  border-radius: 14px;
-}
+  .btn-fajar:not(:disabled):hover {
+    background-color: #92400e;
+    border-color: #78350f;
+    color: #ffffff;
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
+  }
 
-.btn-telaga:not(:disabled):hover {
-  transform: translate3d(0, -2px, 0) scale(1.015);
-  background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
-  border-color: rgba(167, 243, 208, 0.75);
-  box-shadow:
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -2px 1px 0 rgba(0, 0, 0, 0.2),
-    0 12px 28px -4px rgba(16, 185, 129, 0.55),
-    0 4px 12px rgba(0, 0, 0, 0.4);
-  color: #ffffff;
-}
+  /* Varian Hutan — Tombol Sekunder Gelap Elegan (Mis. CTA Tiket Putih) */
+  .btn-hutan {
+    background-color: #14332a;
+    color: #ffffff;
+    border: 1px solid #14332a;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(17, 29, 24, 0.1);
+  }
 
-/* Varian Fajar — CTA Utama (Gradient fajar hangat, specular highlight, tactile bevel) */
-.btn-fajar {
-  background: linear-gradient(135deg, #fbbf24 0%, #f2a65a 45%, #ea580c 100%);
-  color: #05070e;
-  border: 1px solid rgba(254, 243, 199, 0.55);
-  font-weight: 800;
-  box-shadow:
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -2px 1px 0 rgba(124, 45, 18, 0.32),
-    0 6px 20px -3px rgba(242, 166, 90, 0.45),
-    0 2px 6px rgba(0, 0, 0, 0.35);
-  border-radius: 14px;
-}
+  .btn-hutan:not(:disabled):hover {
+    background-color: #0d241d;
+    border-color: #0d241d;
+    color: #ffffff;
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 4px 12px rgba(20, 51, 42, 0.2);
+  }
 
-.btn-fajar:not(:disabled):hover {
-  transform: translate3d(0, -2px, 0) scale(1.015);
-  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f97316 100%);
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -2px 1px 0 rgba(124, 45, 18, 0.25),
-    0 12px 30px -4px rgba(242, 166, 90, 0.65),
-    0 6px 14px rgba(0, 0, 0, 0.45);
-  color: #030605;
-}
+  /* Varian Danger — Aksi Batal / Hapus / Keluar */
+  .btn-danger-ui {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(17, 29, 24, 0.04);
+  }
 
-/* Varian Hutan — Obsidian Glass bernuansa hijau/biru malam elegan */
-.btn-hutan {
-  background: linear-gradient(
-    145deg,
-    rgba(24, 51, 132, 0.45) 0%,
-    rgba(13, 21, 39, 0.92) 100%
-  );
-  color: var(--color-kabut);
-  border: 1px solid rgba(96, 165, 250, 0.32);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -2px 1px 0 rgba(0, 0, 0, 0.35),
-    0 6px 16px -3px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 14px;
-}
+  .btn-danger-ui:not(:disabled):hover {
+    background-color: #dc2626;
+    border-color: #b91c1c;
+    color: #ffffff;
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+  }
 
-.btn-hutan:not(:disabled):hover {
-  transform: translate3d(0, -2px, 0) scale(1.015);
-  border-color: rgba(242, 166, 90, 0.6);
-  background: linear-gradient(
-    145deg,
-    rgba(37, 99, 235, 0.35) 0%,
-    rgba(13, 21, 39, 0.95) 100%
-  );
-  box-shadow:
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.35),
-    0 10px 24px -4px rgba(37, 99, 235, 0.35),
-    0 6px 14px rgba(0, 0, 0, 0.5);
-  color: #ffffff;
-}
+  /* Varian Kabut — Permukaan Putih Bersih */
+  .btn-kabut {
+    background-color: #ffffff;
+    color: #111d18;
+    border: 1px solid #d4ded9;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(17, 29, 24, 0.05);
+  }
 
-/* Varian Danger — Aksi Batal / Hapus / Keluar dengan kontras tegas */
-.btn-danger-ui {
-  background: linear-gradient(
-    135deg,
-    rgba(225, 29, 72, 0.22) 0%,
-    rgba(136, 19, 55, 0.45) 100%
-  );
-  color: #fecdd3;
-  border: 1px solid rgba(251, 113, 133, 0.4);
-  box-shadow:
-    inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.2),
-    0 4px 14px rgba(0, 0, 0, 0.35);
-  border-radius: 14px;
-}
-
-.btn-danger-ui:not(:disabled):hover {
-  transform: translate3d(0, -2px, 0) scale(1.015);
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-  border-color: rgba(255, 228, 230, 0.65);
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 24px -4px rgba(225, 29, 72, 0.55);
-}
-
-/* Varian Kabut — Kontras tinggi putih kristal */
-.btn-kabut {
-  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-  color: #08110e;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  font-weight: 800;
-  box-shadow:
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 1px 0 rgba(15, 23, 42, 0.15),
-    0 6px 20px rgba(255, 255, 255, 0.28),
-    0 4px 12px rgba(0, 0, 0, 0.3);
-  border-radius: 14px;
-}
-
-.btn-kabut:not(:disabled):hover {
-  transform: translate3d(0, -2px, 0) scale(1.015);
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-  box-shadow:
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1),
-    0 12px 28px rgba(255, 255, 255, 0.45),
-    0 6px 18px rgba(0, 0, 0, 0.4);
-}
+  .btn-kabut:not(:disabled):hover {
+    background-color: #f1f4f2;
+    border-color: #a5b8ae;
+    color: #111d18;
+    transform: translate3d(0, -1px, 0);
+  }
 }
 
 /* ========================================================================
- * MODE TERANG & GELAP (LIGHT / DARK THEME SYSTEM)
+ * ZONA KONTEN OVERLAY FOTO & KAMERA (Mempertahankan teks putih kontras tinggi)
+ * ======================================================================== */
+[data-keep-dark="true"] {
+  --color-obsidian: #0f172a;
+  --color-hutan: #132a23;
+  --color-kabut: #f8fafc;
+  --color-fajar: #f5b461;
+  --color-telaga: #2dd4bf;
+  color: #f8fafc;
+}
+
+/* ========================================================================
+ * SISTEM TEMA CERAH ALAMI (LIGHT THEME DEFAULT)
+ * Mengecualikan overlay foto/kamera berpenanda [data-keep-dark]
  * ======================================================================== */
 html.light {
   color-scheme: light;
@@ -483,178 +410,456 @@ html.dark {
 }
 
 html.light body {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
+  background-color: #f8f9f7 !important;
+  color: #111d18 !important;
 }
 
-/* Kanvas Utama & Latar Halaman Terang */
-html.light .bg-obsidian {
-  background-color: #f8fafc !important;
+/* 1. Kanvas Utama & Permukaan Gelap -> Permukaan Terang Bersih */
+html.light .bg-obsidian:not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #f8f9f7 !important;
 }
 
-html.light .bg-obsidian\/95,
-html.light .bg-obsidian\/90 {
-  background-color: rgba(248, 250, 252, 0.94) !important;
-}
-
-html.light .bg-obsidian\/80 {
-  background-color: rgba(248, 250, 252, 0.88) !important;
-}
-
-html.light .bg-obsidian\/60,
-html.light .bg-obsidian\/40 {
-  background-color: rgba(241, 245, 249, 0.85) !important;
-}
-
-/* Kartu & Permukaan Gelap Berubah Menjadi Frosted Glass Terang Kristal */
-html.light .bg-hutan,
-html.light .bg-hutan\/95,
-html.light .bg-hutan\/90,
-html.light .bg-hutan\/85,
-html.light .bg-hutan\/80,
-html.light .bg-hutan\/70,
-html.light .bg-hutan\/60,
-html.light .bg-hutan-900,
-html.light .bg-hutan-950 {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  color: #0f172a !important;
-}
-
-/* Penyesuaian Gradien Bento & Container Dashboard */
-html.light .from-hutan\/85,
-html.light .from-hutan {
-  --tw-gradient-from: rgba(255, 255, 255, 0.96) var(--tw-gradient-from-position) !important;
-}
-
-html.light .via-obsidian\/95,
-html.light .via-obsidian {
-  --tw-gradient-via: rgba(248, 250, 252, 0.94) var(--tw-gradient-via-position) !important;
-}
-
-html.light .to-obsidian {
-  --tw-gradient-to: #f1f5f9 var(--tw-gradient-to-position) !important;
-}
-
-/* Tipografi Kontras Tinggi untuk Mode Terang */
-html.light .text-kabut {
-  color: #0f172a !important;
-}
-
-html.light .text-kabut\/90,
-html.light .text-kabut\/85,
-html.light .text-kabut\/80,
-html.light .text-kabut\/75,
-html.light .text-kabut\/70 {
-  color: #334155 !important;
-}
-
-html.light .text-kabut\/65,
-html.light .text-kabut\/60,
-html.light .text-kabut\/50,
-html.light .text-kabut\/45,
-html.light .text-kabut\/40 {
-  color: #64748b !important;
-}
-
-/* Garis Pembatas (Borders) & Pembagi (Dividers) Halus */
-html.light .border-white\/5,
-html.light .border-white\/10,
-html.light .border-white\/20,
-html.light .border-white\/30,
-html.light .border-white\/40 {
-  border-color: rgba(203, 213, 225, 0.75) !important;
-}
-
-html.light .border-telaga-700\/70,
-html.light .border-telaga-700\/60,
-html.light .border-telaga-800\/60,
-html.light .border-telaga-700,
-html.light .border-telaga-800,
-html.light .border-telaga-600,
-html.light .border-telaga\/60,
-html.light .border-telaga {
-  border-color: rgba(203, 213, 225, 0.85) !important;
-}
-
-html.light .border-kabut\/15,
-html.light .border-kabut\/20,
-html.light .border-kabut\/25,
-html.light .border-kabut\/30 {
-  border-color: rgba(203, 213, 225, 0.8) !important;
-}
-
-html.light .divide-telaga-700\/60 > * + *,
-html.light .divide-telaga-700 > * + *,
-html.light .divide-telaga-800\/60 > * + *,
-html.light .divide-telaga-800 > * + *,
-html.light .divide-white\/10 > * + *,
-html.light .divide-white\/5 > * + * {
-  border-color: rgba(226, 232, 240, 0.85) !important;
-}
-
-/* Permukaan Lembut & Glass Highlight */
-html.light .bg-white\/5,
-html.light .bg-white\/\[0\.02\],
-html.light .bg-white\/\[0\.03\],
-html.light .bg-white\/\[0\.04\],
-html.light .bg-white\/\[0\.06\] {
-  background-color: rgba(241, 245, 249, 0.75) !important;
-}
-
-html.light aside {
+html.light :is(
+  .bg-obsidian\/95,
+  .bg-obsidian\/92,
+  .bg-obsidian\/90,
+  .bg-obsidian\/88,
+  .bg-obsidian\/85,
+  .bg-obsidian\/80
+):not([data-keep-dark], [data-keep-dark] *) {
   background-color: rgba(255, 255, 255, 0.96) !important;
-  border-color: rgba(226, 232, 240, 0.9) !important;
 }
 
-html.light header {
+html.light :is(
+  .bg-obsidian\/75,
+  .bg-obsidian\/70,
+  .bg-obsidian\/65,
+  .bg-obsidian\/60,
+  .bg-obsidian\/55,
+  .bg-obsidian\/50,
+  .bg-obsidian\/45,
+  .bg-obsidian\/40,
+  .bg-obsidian\/30,
+  .bg-obsidian\/25,
+  .bg-obsidian\/20
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #f1f4f2 !important;
+}
+
+/* Backdrop Overlay Modal Fullscreen -> Redup Netral Lembut */
+html.light :is(
+  .fixed.inset-0.bg-obsidian\/95,
+  .fixed.inset-0.bg-obsidian\/90,
+  .fixed.inset-0.bg-obsidian\/85,
+  .fixed.inset-0.bg-obsidian\/80,
+  .fixed.inset-0.bg-black\/85,
+  .fixed.inset-0.bg-black\/80
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: rgba(17, 29, 24, 0.48) !important;
+}
+
+html.light :is(
+  .bg-hutan,
+  .bg-hutan\/95,
+  .bg-hutan\/90,
+  .bg-hutan\/85,
+  .bg-hutan\/80,
+  .bg-hutan\/70,
+  .bg-hutan\/65,
+  .bg-hutan\/60,
+  .bg-hutan\/40,
+  .bg-hutan-900,
+  .bg-hutan-950
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #ffffff !important;
+  color: #111d18 !important;
+}
+
+html.light .bg-hutan\/10:not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #eff7f4 !important;
+}
+
+/* Penyesuaian Gradien Kartu & Sidebar menjadi Terang Bersih */
+html.light :is(
+  .from-hutan,
+  .from-hutan-800,
+  .from-hutan-900,
+  .from-hutan\/98,
+  .from-hutan\/95,
+  .from-hutan\/90,
+  .from-hutan\/85,
+  .from-hutan\/80,
+  .from-hutan\/60,
+  .from-hutan\/50,
+  .from-obsidian,
+  .from-obsidian\/90,
+  .from-obsidian\/80,
+  .from-obsidian\/75,
+  .from-obsidian\/70
+):not([data-keep-dark], [data-keep-dark] *) {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+}
+
+html.light :is(
+  .via-obsidian,
+  .via-obsidian\/95,
+  .via-obsidian\/90,
+  .via-obsidian\/70,
+  .via-obsidian\/40,
+  .via-obsidian\/30,
+  .via-hutan,
+  .via-hutan-900,
+  .via-hutan-950\/90,
+  .from-telaga-950\/40,
+  .from-cyan-950\/30,
+  .from-emerald-950\/30
+):not([data-keep-dark], [data-keep-dark] *) {
+  --tw-gradient-via: #f8f9f7 var(--tw-gradient-via-position) !important;
+}
+
+html.light :is(
+  .from-telaga-950\/40,
+  .from-cyan-950\/30,
+  .from-emerald-950\/30
+):not([data-keep-dark], [data-keep-dark] *) {
+  --tw-gradient-from: rgba(255, 255, 255, 0) var(--tw-gradient-from-position) !important;
+}
+
+html.light :is(
+  .to-obsidian,
+  .to-obsidian\/95,
+  .to-obsidian\/90,
+  .to-obsidian\/80,
+  .to-obsidian\/15,
+  .to-hutan,
+  .to-hutan-950\/80,
+  .to-telaga-950,
+  .to-telaga-900,
+  .to-telaga-800
+):not([data-keep-dark], [data-keep-dark] *) {
+  --tw-gradient-to: #f1f4f2 var(--tw-gradient-to-position) !important;
+}
+
+/* 2. Tipografi Kontras Tinggi untuk Tema Cerah */
+html.light .text-kabut:not([data-keep-dark], [data-keep-dark] *) {
+  color: #111d18 !important;
+}
+
+html.light :is(
+  .text-kabut\/95,
+  .text-kabut\/90,
+  .text-kabut\/85,
+  .text-kabut\/80,
+  .text-kabut\/75,
+  .text-kabut\/70
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #3f524a !important;
+}
+
+html.light :is(
+  .text-kabut\/65,
+  .text-kabut\/60,
+  .text-kabut\/55,
+  .text-kabut\/50,
+  .text-kabut\/45,
+  .text-kabut\/40,
+  .text-kabut\/30
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #5a6d65 !important;
+}
+
+/* Teks Aksen Telaga & Fajar Kontras AA di Atas Putih */
+html.light :is(
+  .text-telaga-200,
+  .text-telaga-300,
+  .text-telaga-400
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #0f766e !important;
+}
+
+html.light :is(.text-fajar, .text-fajar\/90, .text-fajar\/85):not([data-keep-dark], [data-keep-dark] *) {
+  color: #b45309 !important;
+}
+
+/* Penjaga Kontras: Teks di dalam tombol / badge solid gelap & aksen solid */
+html.light .bg-fajar:not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+html.light :is(
+  .bg-fajar.text-obsidian,
+  .bg-fajar .text-obsidian,
+  .bg-telaga.text-kabut,
+  .bg-telaga-700.text-kabut,
+  .bg-telaga-700\/80.text-kabut,
+  .bg-telaga-800.text-kabut,
+  .bg-emerald-500.text-obsidian
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #ffffff !important;
+}
+
+html.light :is(
+  .bg-telaga-700\/80,
+  .bg-emerald-500.text-obsidian
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #0f766e !important;
+  border-color: #0d635c !important;
+}
+
+html.light :is(
+  .btn-telaga,
+  .btn-fajar,
+  .btn-hutan,
+  .btn-glass-fajar
+) :is(.text-kabut, .text-obsidian, .text-fajar) {
+  color: #ffffff !important;
+}
+
+/* 3. Pemetaan Ulang Badge & Peringatan Status Gelap -> Pastel Cerah WCAG AA */
+html.light :is(
+  .bg-red-950,
+  .bg-red-950\/20,
+  .bg-red-950\/35,
+  .bg-red-950\/40,
+  .bg-red-950\/50,
+  .bg-red-950\/60,
+  .bg-red-950\/70,
+  .bg-red-950\/80,
+  .bg-red-950\/85,
+  .bg-red-900,
+  .bg-red-900\/60,
+  .bg-red-900\/80,
+  .bg-rose-950\/40,
+  .bg-rose-950\/90
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+
+html.light :is(
+  .text-red-100,
+  .text-red-200,
+  .text-red-300,
+  .text-red-400,
+  .text-rose-200,
+  .text-rose-200\/90,
+  .text-rose-300,
+  .text-rose-400
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #b91c1c !important;
+}
+
+html.light :is(
+  .bg-emerald-950,
+  .bg-emerald-950\/20,
+  .bg-emerald-950\/25,
+  .bg-emerald-950\/30,
+  .bg-emerald-950\/35,
+  .bg-emerald-950\/40,
+  .bg-emerald-950\/50,
+  .bg-emerald-950\/70,
+  .bg-emerald-950\/80,
+  .bg-emerald-950\/90,
+  .bg-green-950,
+  .bg-green-950\/50,
+  .bg-green-950\/60,
+  .bg-green-950\/80,
+  .bg-green-900,
+  .bg-green-900\/60,
+  .bg-green-800
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+html.light :is(
+  .text-emerald-200,
+  .text-emerald-200\/90,
+  .text-emerald-300,
+  .text-emerald-300\/80,
+  .text-emerald-400,
+  .text-green-200,
+  .text-green-300,
+  .text-green-400
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #047857 !important;
+}
+
+html.light :is(
+  .bg-amber-950,
+  .bg-amber-950\/40,
+  .bg-amber-950\/60,
+  .bg-amber-950\/80,
+  .bg-amber-900,
+  .bg-amber-900\/90
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+html.light :is(
+  .text-amber-200,
+  .text-amber-200\/80,
+  .text-amber-300,
+  .text-amber-400
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #b45309 !important;
+}
+
+html.light :is(
+  .bg-telaga-950,
+  .bg-telaga-950\/40,
+  .bg-telaga-950\/60,
+  .bg-telaga-950\/80,
+  .bg-telaga-900,
+  .bg-telaga-900\/60,
+  .bg-telaga-900\/80
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+}
+
+html.light .bg-cyan-950:not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #e0f2fe !important;
+  border-color: #bae6fd !important;
+}
+
+html.light :is(
+  .text-sky-200,
+  .text-sky-300,
+  .text-sky-400,
+  .text-blue-300,
+  .text-blue-400,
+  .text-cyan-200,
+  .text-cyan-300,
+  .text-cyan-400
+):not([data-keep-dark], [data-keep-dark] *) {
+  color: #0369a1 !important;
+}
+
+/* Hilangkan nuansa ungu generik -> selaras hijau teal alam */
+html.light :is(
+  .bg-purple-500\/15,
+  .bg-purple-950,
+  .bg-purple-950\/80
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #f0fdfa !important;
+  border-color: #99f6e4 !important;
+}
+
+html.light :is(.text-purple-300, .text-purple-400):not([data-keep-dark], [data-keep-dark] *) {
+  color: #0f766e !important;
+}
+
+/* Tautan/tombol sekunder tidak berubah putih menghilang saat di-hover di latar terang */
+html.light :is(a, button):not(
+  .btn-telaga,
+  .btn-fajar,
+  .btn-hutan,
+  .btn-danger-ui,
+  .btn-glass-fajar,
+  .bg-emerald-600,
+  .bg-red-600,
+  .bg-red-800,
+  .bg-rose-600,
+  [data-keep-dark],
+  [data-keep-dark] *
+).hover\:text-white:hover {
+  color: #111d18 !important;
+}
+
+/* 4. Garis Pembatas & Permukaan Lembut */
+html.light :is(
+  .border-white\/5,
+  .border-white\/8,
+  .border-white\/10,
+  .border-white\/12,
+  .border-white\/15,
+  .border-white\/20,
+  .border-white\/25,
+  .border-white\/30,
+  .border-kabut\/10,
+  .border-kabut\/15,
+  .border-kabut\/20,
+  .border-kabut\/25,
+  .border-kabut\/30,
+  .border-kabut\/40,
+  .border-telaga-600,
+  .border-telaga-600\/50,
+  .border-telaga-600\/60,
+  .border-telaga-600\/70,
+  .border-telaga-700,
+  .border-telaga-700\/30,
+  .border-telaga-700\/40,
+  .border-telaga-700\/50,
+  .border-telaga-700\/60,
+  .border-telaga-700\/70,
+  .border-telaga-700\/80,
+  .border-telaga-800,
+  .border-telaga-800\/40,
+  .border-telaga-800\/60,
+  .border-telaga-800\/80,
+  .border-telaga-900,
+  .border-telaga-900\/60
+):not([data-keep-dark], [data-keep-dark] *) {
+  border-color: #dce4df !important;
+}
+
+html.light :is(
+  .divide-telaga-700\/60,
+  .divide-telaga-700,
+  .divide-telaga-800\/60,
+  .divide-telaga-800,
+  .divide-white\/10,
+  .divide-white\/5
+):not([data-keep-dark], [data-keep-dark] *) > * + * {
+  border-color: #e6ebe8 !important;
+}
+
+html.light :is(
+  .bg-white\/5,
+  .bg-white\/10,
+  .bg-white\/15,
+  .bg-white\/\[0\.02\],
+  .bg-white\/\[0\.03\],
+  .bg-white\/\[0\.04\],
+  .bg-white\/\[0\.05\],
+  .bg-white\/\[0\.06\],
+  .bg-white\/\[0\.08\]
+):not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #f1f4f2 !important;
+}
+
+html.light aside:not([data-keep-dark], [data-keep-dark] *) {
+  background-color: #ffffff !important;
+  border-color: #dce4df !important;
+}
+
+html.light header:not([data-keep-dark], [data-keep-dark] *) {
   background-color: rgba(255, 255, 255, 0.94) !important;
-  border-color: rgba(226, 232, 240, 0.9) !important;
+  border-color: #dce4df !important;
 }
 
-/* Komponen Form, Input & Tabel Mode Terang */
+/* 5. Komponen Form, Input & Tabel */
 html.light input:not([type="checkbox"]):not([type="radio"]),
 html.light textarea,
 html.light select {
   background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
+  border-color: #cbd5cf !important;
+  color: #111d18 !important;
 }
 
 html.light input::placeholder,
 html.light textarea::placeholder {
-  color: #94a3b8 !important;
+  color: #6b7d75 !important;
 }
 
 html.light thead {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
+  background-color: #f1f4f2 !important;
+  color: #111d18 !important;
 }
 
 html.light tbody tr:hover {
-  background-color: rgba(241, 245, 249, 0.75) !important;
-}
-
-html.light .surface-solid-dark {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  color: #0f172a !important;
-  border-color: rgba(226, 232, 240, 0.9) !important;
-  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.06);
-}
-
-html.light .btn-glass {
-  background: rgba(241, 245, 249, 0.92) !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-
-html.light .btn-glass:hover {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-/* Overlay Backdrop Terang */
-html.light .fixed.inset-0.bg-obsidian\/80,
-html.light .fixed.inset-0.bg-obsidian\/85,
-html.light .fixed.inset-0.bg-obsidian\/90 {
-  background-color: rgba(15, 23, 42, 0.45) !important;
+  background-color: #f5f8f6 !important;
 }

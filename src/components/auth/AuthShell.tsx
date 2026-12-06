@@ -25,9 +25,8 @@ export async function AuthShell({
       <header className="sticky top-0 z-40 border-b border-kabut/15 bg-obsidian/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-fajar backdrop-blur-md shadow-sm">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-telaga border border-telaga-700 text-white shadow-xs">
               <i className="bi bi-compass text-lg" aria-hidden="true" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-fajar shadow-[0_0_10px_#f2a65a] animate-pulse" />
             </span>
             <div className="shrink-0 leading-tight">
               <p className="font-heading text-sm sm:text-base font-bold text-kabut whitespace-nowrap">

@@ -188,7 +188,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
         bottom: "max(10px, env(safe-area-inset-bottom))",
         zIndex: 90,
       }}
-      className="mx-auto max-w-[380px] rounded-2xl border border-white/15 bg-obsidian/92 px-1.5 py-1.5 backdrop-blur-2xl shadow-[0_16px_40px_rgba(0,0,0,0.85)] lg:hidden"
+      className="mx-auto max-w-[380px] rounded-2xl border border-kabut-300 bg-white/95 px-1.5 py-1.5 backdrop-blur-xl shadow-[0_10px_28px_rgba(17,29,24,0.12)] lg:hidden"
     >
       <ul className="grid grid-cols-5 items-center gap-0.5">
         <li>
@@ -202,7 +202,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
               className={cn(
                 "inline-flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
                 activeTab === "home"
-                  ? "bg-fajar text-obsidian shadow-[0_4px_14px_rgba(242,166,90,0.4)]"
+                  ? "bg-fajar text-white shadow-xs"
                   : "text-kabut/70 group-hover:text-kabut"
               )}
             >
@@ -244,7 +244,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
               className={cn(
                 "inline-flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
                 activeTab === "tickets"
-                  ? "bg-fajar text-obsidian shadow-[0_4px_14px_rgba(242,166,90,0.4)]"
+                  ? "bg-fajar text-white shadow-xs"
                   : "text-kabut/70 group-hover:text-kabut"
               )}
             >
@@ -286,7 +286,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
               className={cn(
                 "inline-flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
                 activeTab === "trail"
-                  ? "bg-fajar text-obsidian shadow-[0_4px_14px_rgba(242,166,90,0.4)]"
+                  ? "bg-fajar text-white shadow-xs"
                   : "text-kabut/70 group-hover:text-kabut"
               )}
             >
@@ -324,7 +324,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
               className={cn(
                 "inline-flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
                 activeTab === "map"
-                  ? "bg-fajar text-obsidian shadow-[0_4px_14px_rgba(242,166,90,0.4)]"
+                  ? "bg-fajar text-white shadow-xs"
                   : "text-kabut/70 group-hover:text-kabut"
               )}
             >
@@ -363,7 +363,7 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
               className={cn(
                 "inline-flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
                 activeTab === "account"
-                  ? "bg-fajar text-obsidian shadow-[0_4px_14px_rgba(242,166,90,0.4)]"
+                  ? "bg-fajar text-white shadow-xs"
                   : "text-kabut/70 group-hover:text-kabut"
               )}
             >
@@ -423,12 +423,11 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
             href="/"
             className="flex items-center gap-2 sm:gap-3 min-h-[44px] shrink-0"
           >
-            <span className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-fajar backdrop-blur-md shadow-sm">
+            <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-telaga border border-telaga-700 text-white shadow-xs">
               <i
                 className="bi bi-compass text-base sm:text-lg"
                 aria-hidden="true"
               />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-fajar shadow-[0_0_10px_#f2a65a] animate-pulse" />
             </span>
             <div className="leading-tight shrink-0">
               <p className="font-unbounded text-xs sm:text-sm font-bold text-kabut tracking-tight whitespace-nowrap">
@@ -446,37 +445,37 @@ export function PublicNavbar({ user }: { user: PublicNavbarUser | null }) {
           >
             <a
               href="#pilihan-tiket"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               {tNav("tickets")}
             </a>
             <a
               href="#jalur-aturan"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               <span>{tNav("trail")}</span>
             </a>
             <a
               href="#peta-jalur"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               <span>{tNav("map")}</span>
             </a>
             <a
               href="#petugas-siaga"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               <span>{tNav("staff")}</span>
             </a>
             <a
               href="#ulasan-pengunjung"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               {tNav("reviews")}
             </a>
             <a
               href="#kontak"
-              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+              className="min-h-[40px] shrink-0 inline-flex items-center rounded-xl px-2.5 xl:px-3 text-xs xl:text-sm font-semibold text-kabut/85 hover:bg-telaga-50 hover:text-telaga-700 transition-all whitespace-nowrap"
             >
               {tNav("contact")}
             </a>

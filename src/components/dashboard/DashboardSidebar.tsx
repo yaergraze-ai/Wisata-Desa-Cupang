@@ -112,24 +112,24 @@ export function DashboardSidebar({
     [Role.SUPER_ADMIN]: {
       label: "Super Admin",
       badgeClass:
-        "border-purple-500/50 bg-purple-500/15 text-purple-300 font-bold",
+        "border-telaga-700 bg-telaga text-white font-bold",
     },
     [Role.ADMIN]: {
       label: "Admin",
-      badgeClass: "border-fajar/50 bg-fajar/15 text-fajar font-bold",
+      badgeClass: "border-amber-300 bg-amber-50 text-amber-800 font-bold",
     },
     [Role.STAFF]: {
       label: tLabels.staff,
-      badgeClass: "border-cyan-500/50 bg-cyan-500/15 text-cyan-300 font-bold",
+      badgeClass: "border-teal-300 bg-teal-50 text-teal-800 font-bold",
     },
     [Role.MEMBER]: {
       label: "Member",
       badgeClass:
-        "border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold",
+        "border-emerald-300 bg-emerald-50 text-emerald-800 font-bold",
     },
   }[role] ?? {
     label: tLabels.user,
-    badgeClass: "border-white/10 bg-white/5 text-kabut/75 font-medium",
+    badgeClass: "border-kabut-300 bg-kabut text-kabut/75 font-medium",
   };
 
   const roleConsoles: Array<{
@@ -201,16 +201,16 @@ export function DashboardSidebar({
   const mobileBottomTabs = hasOverflowTabs ? tabs.slice(0, 4) : tabs.slice(0, 5);
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between p-4 pb-24 lg:pb-4 bg-obsidian text-kabut select-none overflow-y-auto">
+    <div className="flex h-full flex-col justify-between p-4 pb-24 lg:pb-4 bg-white text-kabut select-none overflow-y-auto">
       <div className="space-y-5">
         {/* BRAND HEADER — KLIK UNTUK KEMBALI KE BERANDA UTAMA */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div className="flex items-center justify-between border-b border-kabut-300 pb-3.5">
           <Link
             href={`/${locale}`}
             title={tLabels.backHomeTitle}
             className="group flex items-center gap-2.5 min-w-0 transition-opacity hover:opacity-95 cursor-pointer"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fajar/25 to-amber-600/15 border border-fajar/40 text-fajar shadow-sm group-hover:scale-105 group-hover:bg-fajar group-hover:text-obsidian transition-all duration-200">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-telaga border border-telaga-700 text-white shadow-xs group-hover:scale-105 transition-all duration-200">
               <i className="bi bi-compass-fill text-base" aria-hidden="true" />
             </div>
             <div className="min-w-0">
@@ -237,10 +237,10 @@ export function DashboardSidebar({
         </div>
 
         {/* KARTU PROFIL SINGKAT PENGGUNA */}
-        <div className="rounded-2xl border border-white/12 bg-gradient-to-br from-hutan/90 to-obsidian p-3 space-y-2.5 shadow-inner">
+        <div className="rounded-xl border border-kabut-300 bg-kabut p-3 space-y-2.5">
           <div className="flex items-center gap-2.5">
             {userAvatarImage && !avatarImgError ? (
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-fajar/45 bg-obsidian shadow-sm">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-telaga-300 bg-white shadow-xs">
                 <Image
                   src={userAvatarImage}
                   alt={userName}
@@ -253,7 +253,7 @@ export function DashboardSidebar({
                 />
               </div>
             ) : (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fajar/15 border border-fajar/35 font-unbounded text-xs font-bold text-fajar">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-telaga-50 border border-telaga-200 font-unbounded text-xs font-bold text-telaga">
                 {initials}
               </div>
             )}
@@ -261,13 +261,13 @@ export function DashboardSidebar({
               <p className="truncate font-heading text-xs font-bold text-kabut">
                 {userName}
               </p>
-              <p className="truncate text-[10px] text-kabut/55 font-mono">
+              <p className="truncate text-[10px] text-kabut/60 font-mono">
                 {userEmail}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-2 border-t border-white/8 gap-1.5">
+          <div className="flex items-center justify-between pt-2 border-t border-kabut-300 gap-1.5">
             <span
               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] ${roleConfig.badgeClass}`}
             >
@@ -279,7 +279,7 @@ export function DashboardSidebar({
               <Link
                 href={`/${locale}/verifikasi-2fa?setup=1`}
                 title={tLabels.alert2faTitle}
-                className="animate-pulse-warning inline-flex items-center gap-1 rounded-lg border border-amber-500/60 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300 hover:bg-amber-500 hover:text-obsidian transition-all cursor-pointer"
+                className="animate-pulse-warning inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 hover:bg-amber-600 hover:text-white transition-all cursor-pointer"
               >
                 <i
                   className="bi bi-exclamation-triangle-fill text-[9px]"
@@ -290,7 +290,7 @@ export function DashboardSidebar({
             ) : (
               <span
                 title="Autentikasi Dua Faktor (2FA) Aktif"
-                className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
+                className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800"
               >
                 <i
                   className="bi bi-shield-check text-[9px]"
@@ -304,12 +304,12 @@ export function DashboardSidebar({
 
         {/* KONSOL PERAN (KHUSUS ROLE STAF / ADMIN / SUPER ADMIN) */}
         {roleConsoles.length > 0 ? (
-          <div className="space-y-1.5 rounded-2xl border border-white/10 bg-white/[0.02] p-2.5">
+          <div className="space-y-1.5 rounded-xl border border-kabut-300 bg-kabut p-2.5">
             <div className="flex items-center justify-between px-1">
-              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/50">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/55">
                 {tLabels.roleConsoles}
               </p>
-              <span className="text-[9px] font-mono text-kabut/45 font-medium">
+              <span className="text-[9px] font-mono text-kabut/50 font-medium">
                 {roleConsoles.length} Konsol
               </span>
             </div>
@@ -318,25 +318,25 @@ export function DashboardSidebar({
                 <Link
                   key={c.href}
                   href={c.href}
-                  className={`group flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold transition-all duration-150 ${
                     c.isActive
-                      ? "bg-fajar/20 text-fajar border border-fajar/45 shadow-xs"
-                      : "text-kabut/75 hover:bg-white/[0.06] hover:text-white border border-transparent"
+                      ? "bg-telaga-50 text-telaga-800 border border-telaga-200 shadow-xs"
+                      : "text-kabut/75 hover:bg-white hover:text-kabut border border-transparent"
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <i
-                      className={`bi ${c.icon} text-xs transition-transform duration-200 group-hover:scale-110 ${
-                        c.isActive ? "text-fajar" : "text-kabut/55"
+                      className={`bi ${c.icon} text-xs transition-transform duration-150 ${
+                        c.isActive ? "text-telaga" : "text-kabut/60"
                       }`}
                       aria-hidden="true"
                     />
                     <span className="truncate">{c.label}</span>
                   </div>
                   {c.isActive ? (
-                    <span className="flex h-2 w-2 rounded-full bg-fajar shadow-[0_0_8px_rgba(242,166,90,0.85)]" />
+                    <span className="flex h-2 w-2 rounded-full bg-telaga" />
                   ) : c.badge ? (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white/5 text-kabut/65 border border-white/10">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white text-kabut/65 border border-kabut-300">
                       {c.badge}
                     </span>
                   ) : null}
@@ -348,7 +348,7 @@ export function DashboardSidebar({
 
         {/* DAFTAR MENU UTAMA DASHBOARD */}
         <div className="space-y-1.5">
-          <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/45">
+          <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/55">
             {tLabels.navMenu}
           </p>
           <nav className="space-y-1" aria-label="Navigasi dashboard">
@@ -360,19 +360,19 @@ export function DashboardSidebar({
                   type="button"
                   data-testid={`sidebar-tab-${tab.id}`}
                   onClick={() => handleTabClick(tab.id)}
-                  className={`btn-ui group relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-bold min-h-[42px] cursor-pointer ${
+                  className={`btn-ui group relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold min-h-[42px] cursor-pointer ${
                     isSelected
-                      ? "btn-fajar text-obsidian"
-                      : "bg-transparent text-kabut/80 hover:bg-white/[0.07] hover:text-white border border-transparent hover:border-white/12"
+                      ? "btn-telaga text-white"
+                      : "bg-transparent text-kabut/80 hover:bg-kabut hover:text-kabut border border-transparent hover:border-kabut-300"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <i
                       className={`bi ${tab.icon} text-sm ${
                         isSelected
-                          ? "text-obsidian scale-110"
-                          : "text-kabut/55 group-hover:text-fajar"
-                      } transition-all duration-200`}
+                          ? "text-white"
+                          : "text-kabut/60 group-hover:text-telaga"
+                      } transition-colors duration-150`}
                       aria-hidden="true"
                     />
                     <span className="truncate">{tab.label}</span>
@@ -382,8 +382,8 @@ export function DashboardSidebar({
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                         isSelected
-                          ? "bg-obsidian text-fajar shadow-xs"
-                          : tab.badgeColor || "bg-fajar/20 text-fajar border border-fajar/30"
+                          ? "bg-white/20 text-white"
+                          : tab.badgeColor || "bg-fajar-50 text-fajar border border-fajar-200"
                       }`}
                     >
                       {tab.badge}
@@ -396,27 +396,27 @@ export function DashboardSidebar({
         </div>
 
         {/* PINTASAN WISATA EKSTERNAL */}
-        <div className="space-y-1 pt-3 border-t border-white/10">
-          <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/45 pb-0.5">
+        <div className="space-y-1 pt-3 border-t border-kabut-300">
+          <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-kabut/55 pb-0.5">
             {tLabels.tourShortcuts}
           </p>
           <nav className="space-y-1">
             <Link
               href={`/${locale}`}
-              className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-kabut/75 hover:bg-white/[0.06] hover:text-white transition-all duration-200 border border-transparent hover:border-white/10"
+              className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-kabut/75 hover:bg-kabut hover:text-kabut transition-all duration-150 border border-transparent hover:border-kabut-300"
             >
               <i
-                className="bi bi-house-door-fill text-sm text-kabut/60 group-hover:text-fajar group-hover:scale-110 transition-all duration-200"
+                className="bi bi-house-door-fill text-sm text-kabut/60 group-hover:text-telaga transition-colors duration-150"
                 aria-hidden="true"
               />
               <span>{tLabels.publicHome}</span>
             </Link>
             <Link
               href={`/${locale}/jalur`}
-              className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-kabut/75 hover:bg-white/[0.06] hover:text-white transition-all duration-200 border border-transparent hover:border-white/10"
+              className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-kabut/75 hover:bg-kabut hover:text-kabut transition-all duration-150 border border-transparent hover:border-kabut-300"
             >
               <i
-                className="bi bi-map-fill text-sm text-kabut/60 group-hover:text-fajar group-hover:scale-110 transition-all duration-200"
+                className="bi bi-map-fill text-sm text-kabut/60 group-hover:text-telaga transition-colors duration-150"
                 aria-hidden="true"
               />
               <span>{tLabels.trailMap}</span>
@@ -451,7 +451,7 @@ export function DashboardSidebar({
       className="lg:hidden fixed inset-x-0 bottom-0 z-40 pointer-events-none px-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1"
     >
       <div
-        className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-white/15 bg-obsidian/95 p-1.5 shadow-[0_-10px_36px_rgba(0,0,0,0.82)] backdrop-blur-2xl grid gap-1"
+        className="pointer-events-auto mx-auto max-w-md rounded-2xl border border-kabut-300 bg-white/95 p-1.5 shadow-[0_-6px_22px_rgba(17,29,24,0.1)] backdrop-blur-xl grid gap-1"
         style={{
           gridTemplateColumns: `repeat(${
             hasOverflowTabs ? 5 : Math.max(1, mobileBottomTabs.length)
@@ -480,30 +480,30 @@ export function DashboardSidebar({
               type="button"
               data-testid={`mobile-dock-tab-${tab.id}`}
               onClick={() => handleTabClick(tab.id)}
-              className={`group relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 min-h-[54px] transition-all duration-200 cursor-pointer ${
+              className={`group relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 min-h-[54px] transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-gradient-to-b from-fajar/25 to-fajar/10 text-fajar border border-fajar/45 shadow-[0_0_16px_rgba(242,166,90,0.2)]"
+                  ? "bg-telaga-50 text-telaga-800 border border-telaga-200"
                   : "text-kabut/65 hover:text-kabut active:scale-95 border border-transparent"
               }`}
             >
               {isSelected ? (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 h-1 w-6 rounded-full bg-fajar shadow-[0_0_8px_#f2a65a]"
+                  className="absolute top-0.5 h-1 w-6 rounded-full bg-telaga"
                 />
               ) : null}
 
               <div className="relative flex items-center justify-center">
                 <i
-                  className={`bi ${tab.icon} text-base transition-transform duration-200 ${
+                  className={`bi ${tab.icon} text-base transition-transform duration-150 ${
                     isSelected
-                      ? "-translate-y-0.5 scale-110 text-fajar"
+                      ? "text-telaga"
                       : "text-kabut/65 group-hover:text-kabut"
                   }`}
                   aria-hidden="true"
                 />
                 {tab.badge ? (
-                  <span className="absolute -top-1.5 -right-3 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-fajar px-1 text-[9px] font-black text-obsidian shadow-xs">
+                  <span className="absolute -top-1.5 -right-3 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-fajar px-1 text-[9px] font-black text-white shadow-xs">
                     {tab.badge}
                   </span>
                 ) : null}
@@ -511,7 +511,7 @@ export function DashboardSidebar({
 
               <span
                 className={`w-full text-center text-[10px] leading-tight truncate px-0.5 ${
-                  isSelected ? "font-extrabold text-fajar" : "font-semibold"
+                  isSelected ? "font-extrabold text-telaga-800" : "font-semibold"
                 }`}
               >
                 {shortDockLabel}
@@ -524,9 +524,9 @@ export function DashboardSidebar({
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`group relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 min-h-[54px] transition-all duration-200 cursor-pointer ${
+            className={`group relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 min-h-[54px] transition-all duration-150 cursor-pointer ${
               mobileOpen
-                ? "bg-fajar/20 text-fajar border border-fajar/45"
+                ? "bg-telaga-50 text-telaga-800 border border-telaga-200"
                 : "text-kabut/65 hover:text-kabut active:scale-95 border border-transparent"
             }`}
           >
@@ -551,18 +551,18 @@ export function DashboardSidebar({
       />
 
       {/* 1. SIDEBAR PERSISTEN DESKTOP (Layar Besar lg/xl) */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col h-screen sticky top-0 border-r border-white/10 bg-obsidian z-30">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col h-screen sticky top-0 border-r border-kabut-300 bg-white z-30">
         {sidebarContent}
       </aside>
 
       {/* 2. TOP BAR HEADER MOBILE (Layar < lg) */}
-      <header className="lg:hidden sticky top-0 z-40 flex items-center justify-between border-b border-white/12 bg-obsidian/95 backdrop-blur-xl px-3.5 py-2.5 shadow-md">
+      <header className="lg:hidden sticky top-0 z-40 flex items-center justify-between border-b border-kabut-300 bg-white/95 backdrop-blur-md px-3.5 py-2.5 shadow-xs">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label={tLabels.openMenuAria}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-hutan border border-white/15 text-fajar hover:border-fajar/50 active:scale-95 transition cursor-pointer shrink-0 shadow-sm"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-kabut border border-kabut-300 text-telaga hover:border-telaga active:scale-95 transition cursor-pointer shrink-0"
           >
             <i className="bi bi-list text-base" aria-hidden="true" />
           </button>
@@ -598,10 +598,10 @@ export function DashboardSidebar({
       {mobileOpen ? (
         <>
           <div
-            className="lg:hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-xs"
+            className="lg:hidden fixed inset-0 z-50 bg-obsidian/45 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="lg:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[86vw] border-r border-white/15 bg-obsidian shadow-2xl">
+          <aside className="lg:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[86vw] border-r border-kabut-300 bg-white shadow-2xl">
             {sidebarContent}
           </aside>
         </>

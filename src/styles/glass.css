@@ -1,119 +1,73 @@
 /* ==========================================================================
- * GLASSMORPHISM & PERMUKAAN SOLID — WISATA CIREBON (AGENTS.md §4)
- * Glass hanya dipakai di atas latar foto/visual; data padat memakai solid.
- * ========================================================================== */
-
-/* ==========================================================================
- * GLASSMORPHISM MODERN ULTRA-PREMIUM — WISATA CIREBON (AGENTS.md §4)
- * Efek kaca buram (frosted glass) kristal dengan specular edge highlight
+ * PERMUKAAN KARTU STANDAR & ELEGAN (TEMA CERAH ALAMI — WISATA CIREBON)
+ * Permukaan bersih berhierarki tinggi tanpa efek kaca gelap atau bayangan berat
  * ========================================================================== */
 
 .glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dce4df;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.15),
-    0 20px 48px -12px rgba(8, 17, 14, 0.55);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border-radius: var(--radius-panel, 20px);
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 12px 28px -10px rgba(17, 29, 24, 0.08);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-radius: var(--radius-panel, 16px);
 }
 
 .glass-dark {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(13, 21, 39, 0.5) 45%,
-    rgba(5, 7, 14, 0.8) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.95);
+  color: #111d18;
+  border: 1px solid #dce4df;
   box-shadow:
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25),
-    0 24px 56px -12px rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border-radius: var(--radius-panel, 20px);
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 12px 28px -10px rgba(17, 29, 24, 0.08);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-radius: var(--radius-panel, 16px);
 }
 
 .btn-glass {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  color: var(--color-kabut);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.4),
-    0 4px 14px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 14px;
+  background-color: #ffffff;
+  color: #111d18;
+  border: 1px solid #d4ded9;
+  box-shadow: 0 1px 2px rgba(17, 29, 24, 0.05);
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 10px;
 }
 
 .btn-glass:not(:disabled):hover {
-  background: linear-gradient(
-    135deg,
-    rgba(242, 166, 90, 0.22) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  border-color: rgba(242, 166, 90, 0.6);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 25px rgba(242, 166, 90, 0.35),
-    0 8px 24px -4px rgba(242, 166, 90, 0.3);
-  transform: translateY(-2px) scale(1.02);
-  color: #ffffff;
+  background-color: #f1f4f2;
+  border-color: #99afa5;
+  color: #111d18;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 29, 24, 0.08);
 }
 
 .btn-glass-fajar {
-  background: linear-gradient(
-    135deg,
-    rgba(242, 166, 90, 0.3) 0%,
-    rgba(242, 166, 90, 0.12) 100%
-  );
-  color: var(--color-fajar);
-  border: 1px solid rgba(242, 166, 90, 0.5);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.5),
-    0 0 25px rgba(242, 166, 90, 0.35),
-    0 4px 14px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 14px;
+  background-color: #b45309;
+  color: #ffffff;
+  border: 1px solid #9a4407;
+  box-shadow: 0 1px 2px rgba(17, 29, 24, 0.08);
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 10px;
 }
 
 .btn-glass-fajar:not(:disabled):hover {
-  background: linear-gradient(
-    135deg,
-    rgba(242, 166, 90, 0.45) 0%,
-    rgba(242, 166, 90, 0.25) 100%
-  );
-  border-color: var(--color-fajar);
-  box-shadow:
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.7),
-    0 0 36px rgba(242, 166, 90, 0.65),
-    0 10px 28px -4px rgba(242, 166, 90, 0.45);
-  transform: translateY(-2px) scale(1.02);
+  background-color: #92400e;
+  border-color: #78350f;
   color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
 }
 
 /* Fallback wajib bila browser tidak mendukung backdrop-filter */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-panel,
   .glass-dark {
-    background: rgb(15 42 36 / 0.94);
+    background: #ffffff;
   }
   .btn-glass {
-    background: rgb(15 42 36 / 0.92);
+    background: #ffffff;
   }
 }
 
@@ -122,88 +76,88 @@
   .glass-panel,
   .glass-dark,
   .btn-glass {
-    background: var(--color-hutan);
+    background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
 /* ==========================================================================
- * PERMUKAAN SOLID KONTRAS TINGGI (Tabel, Checkout, Scanner, Peta, Laporan)
+ * PERMUKAAN KARTU SOLID KONTRAS TINGGI (Tabel, Checkout, Scanner, Peta, Laporan)
  * ========================================================================== */
 
 .surface-solid-dark {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(13, 21, 39, 0.65) 45%,
-    rgba(5, 7, 14, 0.92) 100%
-  );
-  color: var(--color-kabut);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-panel, 20px);
+  background: #ffffff;
+  color: #111d18;
+  border: 1px solid #dce4df;
+  border-radius: var(--radius-panel, 16px);
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
-    0 16px 36px -10px rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 8px 24px -10px rgba(17, 29, 24, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .surface-solid-dark:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: #c5d1cb;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
-    0 22px 48px -10px rgba(0, 0, 0, 0.85);
+    0 2px 6px rgba(17, 29, 24, 0.06),
+    0 12px 28px -10px rgba(17, 29, 24, 0.1);
 }
 
-/* Adaptasi Glassmorphism Kristal Terang (Light Theme) */
-html.light .surface-solid-dark {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(248, 250, 252, 0.92) 50%,
-    rgba(241, 245, 249, 0.9) 100%
-  ) !important;
-  color: #0f172a !important;
-  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+.surface-glass {
+  background: #ffffff;
+  color: #111d18;
+  border: 1px solid #dce4df;
+  border-radius: var(--radius-panel, 16px);
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 1),
-    0 12px 32px -8px rgba(0, 0, 0, 0.06) !important;
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 10px 26px -10px rgba(17, 29, 24, 0.08);
+}
+
+html.light .surface-solid-dark {
+  background: #ffffff !important;
+  color: #111d18 !important;
+  border: 1px solid #dce4df !important;
+  box-shadow:
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 8px 24px -10px rgba(17, 29, 24, 0.08) !important;
 }
 
 html.light .surface-solid-dark:hover {
-  border-color: rgba(203, 213, 225, 1) !important;
+  border-color: #c5d1cb !important;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 1),
-    0 16px 36px -8px rgba(0, 0, 0, 0.09) !important;
+    0 2px 6px rgba(17, 29, 24, 0.06),
+    0 12px 28px -10px rgba(17, 29, 24, 0.1) !important;
 }
 
 html.light .glass-dark,
 html.light .glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(248, 250, 252, 0.85) 100%
-  ) !important;
-  color: #0f172a !important;
-  border: 1px solid rgba(226, 232, 240, 0.9) !important;
-  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.06) !important;
+  background: #ffffff !important;
+  color: #111d18 !important;
+  border: 1px solid #dce4df !important;
+  box-shadow:
+    0 1px 3px rgba(17, 29, 24, 0.05),
+    0 10px 26px -10px rgba(17, 29, 24, 0.08) !important;
 }
 
-html.light .ticket-card-reguler {
-  background: linear-gradient(140deg, #ffffff 0%, #f1f5f9 100%) !important;
-  color: #0f172a !important;
-  border: 2px solid #3b82f6 !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+html.light .btn-glass {
+  background: #ffffff !important;
+  color: #111d18 !important;
+  border-color: #d4ded9 !important;
+}
+
+html.light .btn-glass:not(:disabled):hover {
+  background: #f1f4f2 !important;
+  border-color: #99afa5 !important;
+  color: #111d18 !important;
 }
 
 .surface-solid-light {
-  background-color: var(--color-kabut);
-  color: var(--color-hutan);
-  border: 1px solid color-mix(in srgb, var(--color-batu) 55%, transparent);
-  border-radius: var(--radius-panel);
-  box-shadow: 0 10px 26px rgb(8 17 14 / 0.22);
+  background-color: #ffffff;
+  color: #111d18;
+  border: 1px solid #dce4df;
+  border-radius: var(--radius-panel, 16px);
+  box-shadow: 0 4px 16px -6px rgba(17, 29, 24, 0.08);
 }
 
 /* ==========================================================================
@@ -212,20 +166,27 @@ html.light .ticket-card-reguler {
 
 .ticket-card-putih {
   position: relative;
-  background: linear-gradient(140deg, #ffffff 0%, #f5f9f7 62%, #e8f1ec 100%);
-  color: var(--color-hutan);
-  border: 2px solid var(--color-telaga-700);
-  border-radius: var(--radius-panel);
-  box-shadow: 0 14px 32px rgb(8 17 14 / 0.28);
+  background: linear-gradient(155deg, #ffffff 0%, #f5faf8 100%);
+  color: #111d18;
+  border: 2px solid #0f766e;
+  border-radius: var(--radius-panel, 16px);
+  box-shadow: 0 10px 28px -10px rgba(15, 118, 110, 0.18);
 }
 
 .ticket-card-reguler {
   position: relative;
-  background: linear-gradient(140deg, #131c31 0%, #0a0f1d 100%);
-  color: var(--color-kabut);
-  border: 2px solid var(--color-telaga);
-  border-radius: var(--radius-panel);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(155deg, #ffffff 0%, #f7f4ee 100%);
+  color: #111d18;
+  border: 2px solid #b45309;
+  border-radius: var(--radius-panel, 16px);
+  box-shadow: 0 10px 28px -10px rgba(180, 83, 9, 0.16);
+}
+
+html.light .ticket-card-reguler {
+  background: linear-gradient(155deg, #ffffff 0%, #f7f4ee 100%) !important;
+  color: #111d18 !important;
+  border: 2px solid #b45309 !important;
+  box-shadow: 0 10px 28px -10px rgba(180, 83, 9, 0.16) !important;
 }
 
 /* Takik perforasi kiri & kanan untuk kesan kertas tiket sungguhan */

@@ -960,6 +960,7 @@ export function StaffDashboardClient({
         <div
           role="dialog"
           aria-modal="true"
+          data-keep-dark="true"
           className="fixed inset-0 z-50 flex flex-col bg-black text-white select-none overflow-hidden"
         >
           {/* Header Bar Pemindai */}
@@ -1158,6 +1159,7 @@ export function StaffDashboardClient({
       {scanOutcome ? (
         <div
           data-testid="scan-overlay-result"
+          data-keep-dark="true"
           className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200 select-none"
         >
           <div
