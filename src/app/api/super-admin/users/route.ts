@@ -11,7 +11,7 @@ import {
 
 export async function GET(req: NextRequest) {
   try {
-    await requireApiRole([Role.ADMIN, Role.SUPER_ADMIN], {
+    await requireApiRole([Role.SUPER_ADMIN], {
       requireTwoFactor: false,
     });
 
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const authCtx = await requireApiRole([Role.ADMIN, Role.SUPER_ADMIN], {
+    const authCtx = await requireApiRole([Role.SUPER_ADMIN], {
       requireTwoFactor: false,
     });
 
@@ -66,7 +66,7 @@ export async function PATCH(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
-    const authCtx = await requireApiRole([Role.ADMIN, Role.SUPER_ADMIN], {
+    const authCtx = await requireApiRole([Role.SUPER_ADMIN], {
       requireTwoFactor: false,
     });
 
@@ -114,7 +114,7 @@ export async function PUT(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const authCtx = await requireApiRole([Role.ADMIN, Role.SUPER_ADMIN], {
+    const authCtx = await requireApiRole([Role.SUPER_ADMIN], {
       requireTwoFactor: false,
     });
 
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    const authCtx = await requireApiRole([Role.ADMIN, Role.SUPER_ADMIN], {
+    const authCtx = await requireApiRole([Role.SUPER_ADMIN], {
       requireTwoFactor: false,
     });
 

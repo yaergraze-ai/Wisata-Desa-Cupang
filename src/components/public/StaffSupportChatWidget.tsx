@@ -304,7 +304,10 @@ export function StaffSupportChatWidget({
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[min(calc(100dvh-7.5rem),540px)] flex flex-col overflow-hidden rounded-2xl border border-kabut-300 bg-white shadow-2xl"
         >
           {/* Header Solid Hijau Telaga */}
-          <div className="flex items-center justify-between gap-2 bg-telaga px-4 py-3 text-white shrink-0">
+          <div
+            data-keep-dark="true"
+            className="flex items-center justify-between gap-2 bg-telaga px-4 py-3 text-white shrink-0"
+          >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 border border-white/25">
                 <i className="bi bi-headset text-lg" aria-hidden="true" />
@@ -678,6 +681,7 @@ export function StaffSupportChatWidget({
       ) : (
         <button
           type="button"
+          data-keep-dark="true"
           onClick={() => setIsOpen(true)}
           aria-label={t("launcherAria")}
           className="inline-flex items-center gap-2.5 rounded-full border border-telaga-700 bg-telaga px-4 py-3 text-sm font-bold text-white shadow-lg hover:bg-telaga-700 transition cursor-pointer"
