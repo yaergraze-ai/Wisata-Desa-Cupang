@@ -483,7 +483,7 @@ export function HeroGallery({
               className={cn(
                 "absolute inset-0 transition-all duration-700 ease-out will-change-[opacity,transform]",
                 isCurrent
-                  ? "opacity-45 sm:opacity-55 scale-100 z-10"
+                  ? "opacity-90 sm:opacity-95 scale-100 z-10"
                   : "opacity-0 scale-105 z-0"
               )}
             >
@@ -513,9 +513,9 @@ export function HeroGallery({
           );
         })}
 
-        {/* Scrim Gradien Berlapis Tema Siang Terang agar Foto Terlihat Cerah & Teks Kontras AA */}
-        <div className="absolute inset-0 z-20 bg-[#F8F9F7]/72 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F8F9F7]/96 lg:via-[#F8F9F7]/85 lg:to-[#F8F9F7]/30" />
-        <div className="absolute inset-0 z-20 bg-gradient-to-b from-[#F8F9F7]/65 via-[#F8F9F7]/20 to-[#F8F9F7] lg:bg-gradient-to-t lg:from-[#F8F9F7] lg:via-[#F8F9F7]/25 lg:to-[#F8F9F7]/55" />
+        {/* Scrim Pudar Lembut agar View Pemandangan Asli Terlihat Jelas namun Teks Tetap Kontras */}
+        <div className="absolute inset-0 z-20 bg-[#F2F5F2]/36 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F2F5F2]/76 lg:via-[#F2F5F2]/34 lg:to-transparent" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#F2F5F2] via-[#F2F5F2]/12 to-transparent" />
       </div>
 
       {/* Pengumuman ARIA Live saat kartu berganti */}
@@ -532,7 +532,7 @@ export function HeroGallery({
           {/* BLOK 1 (Mobile: Pertama di Atas, Desktop: Kiri Baris 1) — Nama Wisata & Identitas Kawasan */}
           <div className="order-1 lg:order-1 lg:col-span-7 space-y-2.5 sm:space-y-3 text-center lg:text-left">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-fajar-200 bg-fajar-50 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-fajar shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-fajar-200 bg-fajar-50/90 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-fajar backdrop-blur-sm shadow-xs">
                 <span className="inline-flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-full bg-fajar/15 text-fajar">
                   <i
                     className="bi bi-geo-alt-fill text-[10px] sm:text-xs"
@@ -543,7 +543,7 @@ export function HeroGallery({
               </div>
 
               {/* Indikator Spot Aktif Sesuai Nama Kartu (Desktop) */}
-              <div className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-kabut-300 bg-white px-3 py-1.5 text-xs font-bold text-kabut shadow-xs transition-all duration-300">
+              <div className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-white/75 bg-white/85 px-3 py-1.5 text-xs font-bold text-kabut backdrop-blur-sm shadow-xs transition-all duration-300">
                 <i
                   className={cn("bi text-telaga", activeCard.icon)}
                   aria-hidden="true"
@@ -553,10 +553,10 @@ export function HeroGallery({
             </div>
 
             <div className="space-y-1.5 sm:space-y-2.5">
-              <p className="font-heading text-[11px] sm:text-sm font-extrabold tracking-[0.28em] text-telaga uppercase">
+              <p className="inline-block rounded-md bg-white/75 px-2.5 py-0.5 backdrop-blur-xs font-heading text-[11px] sm:text-sm font-extrabold tracking-[0.26em] text-telaga-700 uppercase shadow-xs">
                 {tHero("displayTitle")}
               </p>
-              <h1 className="font-heading text-2xl font-extrabold tracking-tight text-kabut sm:text-4xl lg:text-[3.35rem] leading-[1.15] lg:leading-[1.08]">
+              <h1 className="font-heading text-2xl font-extrabold tracking-tight text-kabut sm:text-4xl lg:text-[3.35rem] leading-[1.15] lg:leading-[1.08] drop-shadow-[0_1px_14px_rgba(242,245,242,0.95)]">
                 {tHero("headline")}
               </h1>
             </div>
@@ -709,7 +709,7 @@ export function HeroGallery({
                       "group inline-flex min-h-[38px] items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1.5 sm:px-3.5 text-xs font-bold transition-all duration-300 cursor-pointer",
                       isCurrent
                         ? "border-fajar bg-fajar text-white shadow-sm scale-105"
-                        : "border-kabut-300 bg-white text-kabut hover:border-telaga hover:text-telaga shadow-xs"
+                        : "border-white/75 bg-white/85 backdrop-blur-md text-kabut hover:border-telaga hover:text-telaga shadow-xs"
                     )}
                   >
                     <i
@@ -729,7 +729,7 @@ export function HeroGallery({
 
           {/* BLOK 3 (Mobile: Tepat Setelah Card Foto -> Tiket!, Desktop: Kiri Baris 3) — Panel Pemilihan Paket Tiket Resmi */}
           <div className="order-3 lg:order-4 lg:col-span-7">
-            <div className="surface-solid-dark p-4 sm:p-5 space-y-4 max-w-2xl mx-auto lg:mx-0">
+            <div className="rounded-2xl border border-white/80 bg-white/82 backdrop-blur-md shadow-[0_12px_32px_-10px_rgba(17,29,24,0.16)] p-4 sm:p-5 space-y-4 max-w-2xl mx-auto lg:mx-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-kabut-300 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar">
@@ -911,13 +911,13 @@ export function HeroGallery({
 
           {/* BLOK 4 (Khusus Desktop: Kiri Baris 2) — Deskripsi, Statistik Fakta & Navigasi Cepat */}
           <div className="hidden lg:block lg:order-3 lg:col-span-7 space-y-4">
-            <p className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-base leading-relaxed text-kabut/85">
+            <p className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left text-xs sm:text-base font-medium leading-relaxed text-[#182923] drop-shadow-[0_1px_10px_rgba(242,245,242,0.95)]">
               {tHero("subheadline")}
             </p>
 
             {/* Pita Statistik Fakta Destinasi */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-kabut">
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-fajar">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white/85 border border-white/75 backdrop-blur-md px-3 py-2 shadow-xs transition-all hover:border-fajar">
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-clock-history text-xs"
@@ -929,7 +929,7 @@ export function HeroGallery({
                   {batuLawang?.closeTime ?? "17:00"} WIB
                 </span>
               </span>
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-telaga">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white/85 border border-white/75 backdrop-blur-md px-3 py-2 shadow-xs transition-all hover:border-telaga">
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-telaga-50 border border-telaga-200 text-telaga transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-signpost-split-fill text-xs"
@@ -943,7 +943,7 @@ export function HeroGallery({
                   })}
                 </span>
               </span>
-              <span className="group inline-flex items-center gap-2 rounded-xl bg-white border border-kabut-300 px-3 py-2 shadow-xs transition-all hover:border-fajar">
+              <span className="group inline-flex items-center gap-2 rounded-xl bg-white/85 border border-white/75 backdrop-blur-md px-3 py-2 shadow-xs transition-all hover:border-fajar">
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fajar-50 border border-fajar-200 text-fajar transition-transform group-hover:scale-105">
                   <i
                     className="bi bi-brightness-high-fill text-xs"

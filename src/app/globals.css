@@ -19,7 +19,7 @@
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #c5d1cb #f8f9f7;
+  scrollbar-color: #c5d1cb #f2f5f2;
   scroll-behavior: smooth;
 }
 
@@ -30,13 +30,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8f9f7;
+  background: #f2f5f2;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #c5d1cb;
   border-radius: 9999px;
-  border: 2px solid #f8f9f7;
+  border: 2px solid #f2f5f2;
   transition: background 0.2s ease;
 }
 

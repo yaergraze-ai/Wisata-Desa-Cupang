@@ -98,17 +98,17 @@ export async function ContactAndFooterSection({
       </section>
 
       {/* Footer Lanskap Tema Cerah dengan Slot Media "footer" & Pengalih Bahasa (§6.A & §6.J) */}
-      <footer className="relative overflow-hidden border-t border-kabut-300 bg-[#eef2ef] pt-14 pb-28 lg:pb-14">
+      <footer className="relative overflow-hidden border-t border-kabut-300 bg-[#e9efeb] pt-14 pb-28 lg:pb-14">
         {footerMedia ? (
           <Image
             src={footerMedia.url}
             alt={footerMedia.alt}
             fill
             sizes="100vw"
-            className="object-cover opacity-[0.07]"
+            className="object-cover opacity-45"
           />
         ) : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#eef2ef] via-[#eef2ef]/90 to-[#eef2ef]/85" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#e9efeb]/88 via-[#e9efeb]/64 to-[#e9efeb]/50" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">

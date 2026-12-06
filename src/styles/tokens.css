@@ -35,11 +35,11 @@
   --color-hutan-900: #14332a;
   --color-hutan-950: #0c211b;
 
-  /* KABUT — Kanvas mineral cerah utama & kabut pagi (#F8F9F7) */
-  --color-kabut: #f8f9f7;
+  /* KABUT — Kanvas mineral cerah alami & kabut pagi (#F2F5F2) */
+  --color-kabut: #f2f5f2;
   --color-kabut-50: #ffffff;
-  --color-kabut-100: #f8f9f7;
-  --color-kabut-200: #eff2ef;
+  --color-kabut-100: #f2f5f2;
+  --color-kabut-200: #e7ede9;
   --color-kabut-300: #dce4df;
   --color-kabut-400: #b9c5be;
   --color-kabut-500: #8d9e95;
@@ -117,7 +117,7 @@
 
 @layer base {
   html {
-    background-color: #f8f9f7;
+    background-color: #f2f5f2;
     color: #111d18;
     font-family: var(--font-sans);
     font-size: 16px;
@@ -141,7 +141,7 @@
   }
 
   body {
-    background-color: #f8f9f7;
+    background-color: #f2f5f2;
     color: #111d18;
     overflow-x: clip;
     min-height: 100dvh;
@@ -410,13 +410,13 @@ html.dark {
 }
 
 html.light body {
-  background-color: #f8f9f7 !important;
+  background-color: #f2f5f2 !important;
   color: #111d18 !important;
 }
 
 /* 1. Kanvas Utama & Permukaan Gelap -> Permukaan Terang Bersih */
 html.light .bg-obsidian:not([data-keep-dark], [data-keep-dark] *) {
-  background-color: #f8f9f7 !important;
+  background-color: #f2f5f2 !important;
 }
 
 html.light :is(
@@ -837,7 +837,7 @@ html.light aside:not([data-keep-dark], [data-keep-dark] *) {
 }
 
 html.light header:not([data-keep-dark], [data-keep-dark] *) {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(242, 245, 242, 0.82) !important;
   border-color: #dce4df !important;
 }
 
